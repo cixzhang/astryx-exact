@@ -33,6 +33,7 @@ jobs:
         run: |
           bun install --frozen-lockfile
           bun scripts/exact.mjs setup --platform linux || true
+          cargo run --locked --manifest-path vendor/ibex/crates/hermes-lean-sys-installer/Cargo.toml -- --target x86_64-unknown-linux-gnu
           bun scripts/exact.mjs setup --check --platform linux || true
       - name: Build and drive each family
         run: |
@@ -64,7 +65,9 @@ jobs:
         working-directory: exact
         run: |
           bun install --frozen-lockfile
+          rustup toolchain install 1.99.1 --profile minimal -t aarch64-linux-android -t x86_64-linux-android
           bun scripts/exact.mjs setup --platform android || true
+          for t in aarch64-linux-android x86_64-linux-android; do cargo run --locked --manifest-path vendor/ibex/crates/hermes-lean-sys-installer/Cargo.toml -- --target $t || true; done
           bun scripts/exact.mjs setup --check --platform android || true
       - name: Build and drive each family on an emulator
         uses: reactivecircus/android-emulator-runner@v2
