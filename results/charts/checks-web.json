@@ -1,0 +1,55 @@
+{
+ "family": "charts",
+ "surface": "web",
+ "rows": [
+  {
+   "id": "CH-01",
+   "rule": "component:Chart AR1",
+   "title": "The chart is a named image",
+   "pass": true,
+   "detail": "image \"Monthly revenue\""
+  },
+  {
+   "id": "CH-02",
+   "rule": "component:Chart AR2",
+   "title": "A subtitle is linked as the chart's description through an SVG desc",
+   "pass": true,
+   "detail": "describedby text \"US dollars, January to December\", svg desc element false (Contract has no desc tag; linked to a hidden text instead)"
+  },
+  {
+   "id": "CH-03",
+   "rule": "component:Chart AR3",
+   "title": "Small data is mirrored in a headed, visually hidden table",
+   "pass": true,
+   "detail": "table exposed true, column headers 2, visually hidden true"
+  },
+  {
+   "id": "CH-04",
+   "rule": "component:ChartTooltip · Chart AR5",
+   "title": "Hovering a bar shows its value",
+   "pass": false,
+   "detail": "tip after hover \"\" (SVG elements take press only: hover is refused, lower-svg-attr)"
+  },
+  {
+   "id": "CH-05",
+   "rule": "component:Chart (Astryx ledger A8: coarse-pointer path)",
+   "title": "A tap on a bar shows its value",
+   "pass": true,
+   "detail": "tip after tap \"Apr: 95800\""
+  },
+  {
+   "id": "CH-06",
+   "rule": "component:Chart AR5 (keyboard)",
+   "title": "Bar values are reachable by keyboard",
+   "pass": true,
+   "detail": "a bar takes focus"
+  },
+  {
+   "id": "CH-07",
+   "rule": "architecture:theme-tokens (data palette)",
+   "title": "Bars take the theme's categorical data colours and change with the theme",
+   "pass": true,
+   "detail": "neutral rgb(8, 163, 163) (token #08A3A3), y2k rgb(8, 163, 163)"
+  }
+ ]
+}

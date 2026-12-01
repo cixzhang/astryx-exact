@@ -1,0 +1,21 @@
+// Astryx Lightbox yardstick: pinch-zoom + pan a photo with release velocity,
+// swipe between photos, follow-and-release with fling.
+component App
+  state x = 0
+  state y = 0
+  state scale = 1
+  state page = 0
+  action geo(bw: number, bh: number, pw: number, ph: number)
+    x = x
+  action released(nx: number, ny: number, ns: number, vx: number, vy: number, vs: number)
+    x = nx
+    y = ny
+    scale = ns
+  action swipe(vx: number, vy: number)
+    page = (vx < -300 ? page + 1 : (vx > 300 ? max(0, page - 1) : page))
+  action drag(dx: number, dy: number)
+    x = x + dx
+  view
+    column id="stage" width=360 height=480 overflow="hidden" pan=drag panrelease=swipe transformgeometry=geo transformrelease=released testId="stage"
+      image "assets/photo.png" id="photo" alt="Photo" transformDragFor="stage" translate=`${x}px ${y}px` scale=scale testId="photo"
+      text `page=${page} scale=${scale}` testId="out"

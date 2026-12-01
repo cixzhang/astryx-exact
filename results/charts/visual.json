@@ -1,0 +1,408 @@
+[
+ {
+  "part": "bar-chart",
+  "story": "charts-marks-bar--default",
+  "theme": "neutral",
+  "scheme": "light",
+  "share": 0.21662298387096773,
+  "w": 992,
+  "h": 300,
+  "aw": 992,
+  "ah": 300,
+  "bw": 992,
+  "bh": 300,
+  "tokens": {
+   "exact": {
+    "background": "0,0,0,0.00",
+    "color": "0,0,0,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "astryx": {
+    "background": "0,0,0,0.00",
+    "color": "0,0,0,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "match": true
+  },
+  "err": ""
+ },
+ {
+  "part": "bar-chart",
+  "story": "charts-marks-bar--default",
+  "theme": "neutral",
+  "scheme": "dark",
+  "share": 0.21370967741935484,
+  "w": 992,
+  "h": 300,
+  "aw": 992,
+  "ah": 300,
+  "bw": 992,
+  "bh": 300,
+  "tokens": {
+   "exact": {
+    "background": "0,0,0,0.00",
+    "color": "255,255,255,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "astryx": {
+    "background": "0,0,0,0.00",
+    "color": "255,255,255,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "match": true
+  },
+  "err": ""
+ },
+ {
+  "part": "bar-chart",
+  "story": "charts-marks-bar--default",
+  "theme": "stone",
+  "scheme": "light",
+  "share": 0.22193159897117137,
+  "w": 992,
+  "h": 301,
+  "aw": 992,
+  "ah": 300,
+  "bw": 992,
+  "bh": 301,
+  "tokens": {
+   "exact": {
+    "background": "0,0,0,0.00",
+    "color": "37,37,42,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "astryx": {
+    "background": "0,0,0,0.00",
+    "color": "37,37,42,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "match": true
+  },
+  "err": ""
+ },
+ {
+  "part": "bar-chart",
+  "story": "charts-marks-bar--default",
+  "theme": "stone",
+  "scheme": "dark",
+  "share": 0.2178122655663916,
+  "w": 992,
+  "h": 301,
+  "aw": 992,
+  "ah": 300,
+  "bw": 992,
+  "bh": 301,
+  "tokens": {
+   "exact": {
+    "background": "0,0,0,0.00",
+    "color": "240,240,249,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "astryx": {
+    "background": "0,0,0,0.00",
+    "color": "240,240,249,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "match": true
+  },
+  "err": ""
+ },
+ {
+  "part": "bar-chart",
+  "story": "charts-marks-bar--default",
+  "theme": "matcha",
+  "scheme": "light",
+  "share": 0.22438844086021506,
+  "w": 992,
+  "h": 300,
+  "aw": 992,
+  "ah": 300,
+  "bw": 992,
+  "bh": 300,
+  "tokens": {
+   "exact": {
+    "background": "0,0,0,0.00",
+    "color": "62,72,29,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "astryx": {
+    "background": "0,0,0,0.00",
+    "color": "62,72,29,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "match": true
+  },
+  "err": ""
+ },
+ {
+  "part": "bar-chart",
+  "story": "charts-marks-bar--default",
+  "theme": "matcha",
+  "scheme": "dark",
+  "share": 0.21543010752688171,
+  "w": 992,
+  "h": 300,
+  "aw": 992,
+  "ah": 300,
+  "bw": 992,
+  "bh": 300,
+  "tokens": {
+   "exact": {
+    "background": "0,0,0,0.00",
+    "color": "192,203,169,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "astryx": {
+    "background": "0,0,0,0.00",
+    "color": "192,203,169,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "match": true
+  },
+  "err": ""
+ },
+ {
+  "part": "bar-chart",
+  "story": "charts-marks-bar--default",
+  "theme": "y2k",
+  "scheme": "light",
+  "share": 0.23478860786625227,
+  "w": 992,
+  "h": 301,
+  "aw": 992,
+  "ah": 300,
+  "bw": 992,
+  "bh": 301,
+  "tokens": {
+   "exact": {
+    "background": "0,0,0,0.00",
+    "color": "45,36,27,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "astryx": {
+    "background": "0,0,0,0.00",
+    "color": "45,36,27,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "match": true
+  },
+  "err": ""
+ },
+ {
+  "part": "bar-chart",
+  "story": "charts-marks-bar--default",
+  "theme": "y2k",
+  "scheme": "dark",
+  "share": 0.21808688779337693,
+  "w": 992,
+  "h": 301,
+  "aw": 992,
+  "ah": 300,
+  "bw": 992,
+  "bh": 301,
+  "tokens": {
+   "exact": {
+    "background": "0,0,0,0.00",
+    "color": "237,239,252,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "astryx": {
+    "background": "0,0,0,0.00",
+    "color": "237,239,252,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "match": true
+  },
+  "err": ""
+ },
+ {
+  "part": "bar-chart",
+  "story": "charts-marks-bar--default",
+  "theme": "gothic",
+  "scheme": "light",
+  "share": 0.215255376344086,
+  "w": 992,
+  "h": 300,
+  "aw": 992,
+  "ah": 300,
+  "bw": 992,
+  "bh": 300,
+  "tokens": {
+   "exact": {
+    "background": "0,0,0,0.00",
+    "color": "232,241,246,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "astryx": {
+    "background": "0,0,0,0.00",
+    "color": "232,241,246,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "match": true
+  },
+  "err": ""
+ },
+ {
+  "part": "bar-chart",
+  "story": "charts-marks-bar--default",
+  "theme": "gothic",
+  "scheme": "dark",
+  "share": 0.215255376344086,
+  "w": 992,
+  "h": 300,
+  "aw": 992,
+  "ah": 300,
+  "bw": 992,
+  "bh": 300,
+  "tokens": {
+   "exact": {
+    "background": "0,0,0,0.00",
+    "color": "232,241,246,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "astryx": {
+    "background": "0,0,0,0.00",
+    "color": "232,241,246,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "match": true
+  },
+  "err": ""
+ },
+ {
+  "part": "bar-chart",
+  "story": "charts-marks-bar--default",
+  "theme": "chocolate",
+  "scheme": "light",
+  "share": 0.23260416666666667,
+  "w": 992,
+  "h": 300,
+  "aw": 992,
+  "ah": 300,
+  "bw": 992,
+  "bh": 300,
+  "tokens": {
+   "exact": {
+    "background": "0,0,0,0.00",
+    "color": "74,53,32,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "astryx": {
+    "background": "0,0,0,0.00",
+    "color": "74,53,32,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "match": true
+  },
+  "err": ""
+ },
+ {
+  "part": "bar-chart",
+  "story": "charts-marks-bar--default",
+  "theme": "chocolate",
+  "scheme": "dark",
+  "share": 0.21548051075268818,
+  "w": 992,
+  "h": 300,
+  "aw": 992,
+  "ah": 300,
+  "bw": 992,
+  "bh": 300,
+  "tokens": {
+   "exact": {
+    "background": "0,0,0,0.00",
+    "color": "237,228,212,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "astryx": {
+    "background": "0,0,0,0.00",
+    "color": "237,228,212,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "match": true
+  },
+  "err": ""
+ },
+ {
+  "part": "bar-chart",
+  "story": "charts-marks-bar--default",
+  "theme": "butter",
+  "scheme": "light",
+  "share": 0.21913848997963778,
+  "w": 992,
+  "h": 301,
+  "aw": 992,
+  "ah": 300,
+  "bw": 992,
+  "bh": 301,
+  "tokens": {
+   "exact": {
+    "background": "0,0,0,0.00",
+    "color": "29,28,17,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "astryx": {
+    "background": "0,0,0,0.00",
+    "color": "29,28,17,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "match": true
+  },
+  "err": ""
+ },
+ {
+  "part": "bar-chart",
+  "story": "charts-marks-bar--default",
+  "theme": "butter",
+  "scheme": "dark",
+  "share": 0.22068575179509162,
+  "w": 992,
+  "h": 301,
+  "aw": 992,
+  "ah": 300,
+  "bw": 992,
+  "bh": 301,
+  "tokens": {
+   "exact": {
+    "background": "0,0,0,0.00",
+    "color": "243,242,226,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "astryx": {
+    "background": "0,0,0,0.00",
+    "color": "243,242,226,1.00",
+    "radius": "0px",
+    "shadow": false
+   },
+   "match": true
+  },
+  "err": ""
+ }
+]

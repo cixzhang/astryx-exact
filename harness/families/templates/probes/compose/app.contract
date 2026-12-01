@@ -1,0 +1,35 @@
+component App
+  state open = false
+  action toggle
+    open = not open
+  view
+    column gap=8
+      Header(title="Settings", onBack=toggle)
+      Section(title="Account")
+        Row(label="Email", value="ada@example.com")
+        Row(label="Plan", value="Pro")
+component Header
+  props
+    title: string
+    onBack: action
+  view
+    row gap=8
+      button press=onBack aria-label="Back"
+        image "symbol:back"
+      text title role="heading" aria-level=1
+component Section
+  props
+    title: string
+  slot
+  view
+    column gap=4
+      text title role="heading" aria-level=2
+      children
+component Row
+  props
+    label: string
+    value: string
+  view
+    row justify-content="space-between"
+      text label
+      text value

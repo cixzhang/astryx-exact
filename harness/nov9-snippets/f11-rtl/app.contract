@@ -1,0 +1,16 @@
+// Astryx RTL/i18n yardstick: start/end alignment, a row that mirrors in RTL,
+// localized strings with placeholders, plural selection, bidi text.
+component App
+  state n = 3
+  view
+    column padding=16 gap=8 testId="root"
+      row gap=8 testId="row"
+        image "symbol:back" aria-label="Back"
+        text t("greeting", name="Ada") flex=1 text-align="start" testId="greet"
+        text t("items", count=`${n}`) testId="count"
+      row gap=8 direction="rtl" testId="rtl-row"
+        text "א"
+        text "ב"
+        text "abc 123"
+      text formatNumber(1234.5, "decimal") testId="num"
+      text formatDate(0, 0, "medium") testId="date"

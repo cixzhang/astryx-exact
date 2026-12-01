@@ -1,0 +1,57 @@
+== f01-anchor-name/: exit 1
+   lower-unknown-attr L6: `text` has no attribute `anchor-name`
+   lower-unknown-attr L9: `column` has no attribute `position-anchor`
+== f01-overlays-anchored/: OK (exit 0)
+== f02-table-sticky-resize/: OK (exit 0)
+== f02-table-virtual/: exit 1
+   lower-unknown-attr L6: `list` has no attribute `aria-rowcount`; `aria-rowcount` is ARIA's, and Contract does not carry it yet; Contract carries aria-actions, aria-activedescendant, aria-atomic, aria-busy, aria-checked, aria-con
+   lower-unknown-attr L8: `row` has no attribute `aria-rowindex`; `aria-rowindex` is ARIA's, and Contract does not carry it yet; Contract carries aria-actions, aria-activedescendant, aria-atomic, aria-busy, aria-checked, aria-cont
+== f02-table-virtual-b/: OK (exit 0)
+== f03-contenteditable/: exit 1
+   lower-unknown-attr L5: `column` has no attribute `contenteditable`
+   lower-unknown-attr L5: `column` has no attribute `aria-multiline`; `aria-multiline` is ARIA's, and Contract does not carry it yet; Contract carries aria-actions, aria-activedescendant, aria-atomic, aria-busy, aria-checked, aria
+   lower-attr-value L7: write `font-weight=700`: a weight is its number here (`bold` is 700, `normal` 400)
+== f03-markdown-editor/: OK (exit 0)
+== f04-form/: OK (exit 0)
+== f05-reorder/: OK (exit 0)
+== f05-reorder-horizontal/: exit 1
+   lower-collection-reorder L7: reordering is vertical; a virtualized row list refuses `reorderdrop` until a consumer needs it (LLP 1070 §4.7)
+== f05-reorder-kbd/: OK (exit 0)
+== f06-lightbox/: OK (exit 0)
+== f06-pinch-scroll/: exit 1
+   analyze-handler-arity L7: `pinch=zoom` calls `zoom` with `scale` (number), `x` (number), `y` (number); declare `action zoom(scale: number, x: number, y: number)`
+== f07-sheet/: OK (exit 0)
+== f07-sheet-drag/: OK (exit 0)
+== f08-canvas/: OK (exit 0)
+== f08-chart-svg/: exit 1
+   lower-svg-attr L17: `hover` on `rect`: an SVG element takes `press` so far; its other handlers are a later stage (LLP 1055.000 D17)
+== f08-chart-svg-b/: OK (exit 0)
+== f09-motion/: OK (exit 0)
+== f10-css-vars/: exit 1
+   lower-attr-value L7: `color="var(--accent)"`: `--accent` is a custom property a node declares, which a length (`padding`, `width`, …) or another declaration reads; `color` names a token of the design (`var(--name)` of a token, 
+== f10-css-vars-b/: OK (exit 0)
+== f10-own-controls/: OK (exit 0)
+== f10-theme/: exit 1
+   syntax-expected-declaration L42: expected `routes`, `font`, `sound`, `shape`, `style`, `decoration`, `atom`, `keyframes`, `timeline`, `color-profile`, `theme`, `fn`, `source`, `use`, `component`, or `members`, found `tamber`
+   syntax-expected-declaration L44: expected `routes`, `font`, `sound`, `shape`, `style`, `decoration`, `atom`, `keyframes`, `timeline`, `color-profile`, `theme`, `fn`, `source`, `use`, `component`, or `members`, found `axes`
+   syntax-unexpected-char L45: unexpected `|`
+   syntax-unexpected-char L46: unexpected `|`
+   syntax-theme-entry L49: a theme line is `name="colour"`: `brand="#c8102e"`, `card="secondary-grouped-background"`; found `brand`
+== f11-logical/: exit 1
+   lower-unknown-attr L5: `column` has no attribute `padding-inline-start`; CSS's logical `padding-inline-start` is not admitted: write `padding-left` in a left-to-right flow
+   lower-unknown-attr L5: `column` has no attribute `margin-inline-end`; CSS's logical `margin-inline-end` is not admitted: write `margin-right` in a left-to-right flow
+   lower-unknown-attr L5: `column` has no attribute `border-inline-start`
+== f11-rtl/: exit 1
+   type-strings-missing L9: `t` reads the app's strings tables, `strings/<locale>.json` beside `app.contract`; there are none
+   type-strings-missing L10: `t` reads the app's strings tables, `strings/<locale>.json` beside `app.contract`; there are none
+== f12-a11y/: OK (exit 0)
+== f12-activedescendant/: exit 1
+   lower-unknown-attr L9: `input` has no attribute `aria-autocomplete`; `aria-autocomplete` is ARIA's, and Contract does not carry it yet; Contract carries aria-actions, aria-activedescendant, aria-atomic, aria-busy, aria-checked,
+   lower-unknown-attr L10: `column` has no attribute `aria-multiselectable`; `aria-multiselectable` is ARIA's, and Contract does not carry it yet; Contract carries aria-actions, aria-activedescendant, aria-atomic, aria-busy, aria-
+== f13-compose/: OK (exit 0)
+== f13-named-slot/: exit 1
+   syntax-expected-newline L9: expected end of line, found `header`
+== f13-prop-default/: exit 1
+   syntax-expected-newline L5: a prop has no default: pass `variant=<value>` at every use, or declare `variant: option<string>`, pass `variant=none` where it is unset, and read it as `match variant { case some(v) => v, case none =
+== f13-provide-through-slot/: exit 1
+   syntax-missing-provide L9: `Button` injects `size`, and no component above this use provides it: in this component or one that uses it, write a `provide` section with `size = …` indented under it

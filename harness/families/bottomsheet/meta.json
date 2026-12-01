@@ -1,0 +1,13 @@
+{
+  "family": "bottomsheet",
+  "title": "BottomSheet (presented sheet with snap points, stacked sheets)",
+  "astryx_components": ["BottomSheet", "BottomSheetSwitcher"],
+  "workarounds": {
+    "BS-08": "The non-drag resize is an authored button."
+  },
+  "notes": {
+    "BS-06": "Exact's docs say a narrow web window opens a sheet at its height with no drag between heights; snap-point dragging is iOS's.",
+    "BS-07": "A hand-built sheet (heightDragFor + heightrelease) did not report a release in our repro through Exact's driver, the same gap the Nov 9 run saw.",
+    "BS-09": "A presented sheet does not close on a press above it; Contract has no backdrop-dismiss option for a route sheet."
+  }
+}

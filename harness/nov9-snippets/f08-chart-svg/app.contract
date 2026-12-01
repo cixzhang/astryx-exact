@@ -1,0 +1,19 @@
+// Astryx Chart yardstick (SVG marks): a line + bars with a hover tooltip and an accessible summary.
+shape Pt
+  x: number
+  y: number
+
+fn pathOf(ps: Pt[]): string = ps.map(p => `${p.x * 40 + 20},${200 - p.y * 2}`).join(" ")
+
+component App
+  state pts = [Pt(x=0, y=10), Pt(x=1, y=40), Pt(x=2, y=25), Pt(x=3, y=80), Pt(x=4, y=60)]
+  state hover = -1
+  action at(i: number, on: bool)
+    hover = on ? i : -1
+  view
+    column padding=16 gap=8
+      svg width=220 height=210 viewBox="0 0 220 210" role="img" aria-label="Weekly sales, rising from 10 to 60" testId="chart"
+        for p, i in pts key=p.x
+          rect x=(p.x * 40 + 8) y=(200 - p.y * 2) width=24 height=(p.y * 2) fill=(hover == i ? "AccentColor" : "-exact-system-teal") hover=at(i)
+        polyline points=pathOf(pts) fill="none" stroke="-exact-label" stroke-width=2
+      text (hover >= 0 ? `Value ${hover}` : "Hover a bar") testId="tip"

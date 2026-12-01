@@ -1,0 +1,51 @@
+// Astryx Chart (bar) on Exact: a named SVG image with a description, a hidden data table
+// for small data, bars coloured from the theme's categorical data tokens, and a tooltip.
+shape Pt
+  label: string
+  value: number
+
+fn labelAt(ps: Pt[], i: number): string = match ps.at(i) { case some(p) => p.label, case none => "" }
+fn valueAt(ps: Pt[], i: number): number = match ps.at(i) { case some(p) => p.value, case none => 0 }
+
+component App
+  state theme = "neutral"
+  state pts = [Pt(label="Jan", value=84200), Pt(label="Feb", value=79600), Pt(label="Mar", value=91300), Pt(label="Apr", value=95800), Pt(label="May", value=102400), Pt(label="Jun", value=98100), Pt(label="Jul", value=106700), Pt(label="Aug", value=111200), Pt(label="Sep", value=104900), Pt(label="Oct", value=118500), Pt(label="Nov", value=131600), Pt(label="Dec", value=152300)]
+  state active = -1
+  action setTheme(t: string)
+    theme = t
+    setMode("theme", t)
+  action pick(i: number)
+    active = (active == i ? -1 : i)
+  view
+    column testId="root" width="100%" min-height="100%" background-color="astryx.surface.surface" color="astryx.text.primary"
+      row testId="themes" gap=4 padding=8 flex-wrap="wrap"
+        for t in ["neutral", "stone", "matcha", "y2k", "gothic", "chocolate", "butter"] key=t
+          button press=setTheme(t) testId=`theme-${t}` aria-pressed=(theme == t)
+            text t font-size=11
+      column padding=16 gap=8 testId="stage-chart" align-items="flex-start"
+        svg width=992 height=300 viewBox="0 0 992 300" role="img" aria-label="Monthly revenue" aria-describedby="chart-desc" testId="chart"
+          for v in [0, 50000, 100000, 150000] key=`${v}`
+            line x1=60 x2=984 y1=(270 - v * 0.0016) y2=(270 - v * 0.0016) stroke="astryx.border" stroke-width=1
+            text (v == 0 ? "$0" : `$${v / 1000}K`) x=52 y=(274 - v * 0.0016) text-anchor="end" font-size=12 fill="astryx.text.secondary"
+          for p, i in pts key=p.label
+            rect x=(70 + i * 76.5) y=(270 - p.value * 0.0016) width=60 height=(p.value * 0.0016) fill=(active == i ? "astryx.data.categorical.orange" : "astryx.data.categorical.teal") press=pick(i) testId=`bar-${i}`
+            text p.label x=(100 + i * 76.5) y=292 text-anchor="middle" font-size=12 fill="astryx.text.secondary"
+        text "US dollars, January to December" id="chart-desc" testId="chart-desc" position="absolute" width=1 height=1 overflow="hidden" clip-path="inset(50%)"
+        text (active >= 0 ? `${labelAt(pts, active)}: ${valueAt(pts, active)}` : "") testId="tip" role="status" aria-live="polite" font="astryx.type.supporting" font-family="astryx.family.body"
+        column testId="data-table" position="absolute" width=1 height=1 overflow="hidden" clip-path="inset(50%)"
+          table
+            caption
+              text "Monthly revenue"
+            thead
+              tr
+                th scope="col"
+                  text "Month"
+                th scope="col"
+                  text "Sales"
+            tbody
+              for p in pts key=p.label
+                tr
+                  th scope="row"
+                    text p.label
+                  td
+                    text `${p.value}`

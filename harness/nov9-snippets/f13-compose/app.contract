@@ -1,0 +1,34 @@
+// Astryx composition yardstick: a provider (theme/size context) consumed deep down,
+// a component with a content slot, params with token defaults and styleable parts.
+component App
+  provide
+    size = "small"
+  state n = 0
+  action inc
+    n = n + 1
+  view
+    Shell()
+      Button(label="Add", press=inc)
+      text `${n}` testId="n"
+
+component Shell
+  provide
+    size = "small"
+  slot
+  view
+    column padding=8 gap=8 testId="shell"
+      children
+
+component Button
+  params
+    fill: color = "AccentColor" control = "token" group = "Color" priority = 1 label = "Fill"
+  props
+    label: string
+    press: action
+  inject
+    size: string
+  parts
+    surface: paint space
+  view
+    button part="surface" appearance="none" background-color="param.fill" color="#ffffff" padding=(size == "small" ? "4px 8px" : "8px 16px") border-radius=8 press=press testId=`btn-${label}`
+      text label

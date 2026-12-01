@@ -1,0 +1,35 @@
+// Astryx bidirectionality on Exact: a page that mirrors under an Arabic strings table,
+// a directional icon, a left-to-right code chip inside right-to-left text, and
+// locale-aware numbers and dates, switched at runtime.
+component App
+  state theme = "neutral"
+  action setTheme(t: string)
+    theme = t
+    setMode("theme", t)
+  action lang(l: string)
+    setLocale(l)
+  view
+    column testId="root" width="100%" min-height="100%" background-color="astryx.surface.surface" color="astryx.text.primary"
+      row testId="themes" gap=4 padding=8 flex-wrap="wrap"
+        for t in ["neutral", "stone", "matcha", "y2k", "gothic", "chocolate", "butter"] key=t
+          button press=setTheme(t) testId=`theme-${t}` aria-pressed=(theme == t)
+            text t font-size=11
+      row gap=4 padding-left=8
+        button press=lang("en") testId="lang-en"
+          text "en" font-size=11
+        button press=lang("ar") testId="lang-ar"
+          text "ar" font-size=11
+        button press=lang("de") testId="lang-de"
+          text "de" font-size=11
+      column padding=16 gap=12 testId="stage-rtl"
+        row gap=8 align-items="center" testId="nav-row"
+          button aria-label=t("back") testId="back" background-color="astryx.neutral" border-width=0 border-radius="astryx.radius.element" height="astryx.size.element-md" width="astryx.size.element-md"
+            image "symbol:back" testId="back-icon"
+          text t("title") role="heading" aria-level=2 testId="title" font="astryx.type.heading-4" font-family="astryx.family.body"
+          button testId="next" margin-left="auto" background-color="astryx.accent" border-width=0 border-radius="astryx.radius.element" height="astryx.size.element-md" padding-left="astryx.space.s3" padding-right="astryx.space.s3"
+            text t("next") color="astryx.on-accent" font="astryx.type.label" font-family="astryx.family.body"
+        text t("greeting", name="Ada") testId="greet" text-align="start" font="astryx.type.body" font-family="astryx.family.body"
+        row gap=8 testId="chip-row"
+          text "npm i @astryxdesign/core" direction="ltr" testId="chip" font="astryx.type.code" font-family="astryx.family.code" padding="2px 6px" border-radius="astryx.radius.inner" background-color="astryx.surface.muted"
+        text formatNumber(1234.5, "decimal") testId="num" font="astryx.type.body" font-family="astryx.family.body"
+        text formatDate(1790000000000, 0, "medium") testId="date" font="astryx.type.body" font-family="astryx.family.body"

@@ -1,0 +1,69 @@
+{
+ "family": "theming",
+ "surface": "web",
+ "rows": [
+  {
+   "id": "TH-01",
+   "rule": "architecture:theme-tokens (import)",
+   "title": "Every published theme imports through Exact's own Astryx importer",
+   "pass": true,
+   "detail": "neutral 280/297, stone 279/296, matcha 279/296, y2k 279/296, gothic 279/296, chocolate 279/296, butter 279/296 tokens mapped; the rest are motion tiers and a line style Forma has no kind for"
+  },
+  {
+   "id": "TH-02",
+   "rule": "architecture:theme-tokens (fidelity)",
+   "title": "In each theme × scheme, the accent and surface tokens reach components with Astryx's exact values",
+   "pass": true,
+   "detail": "28 of 28 value checks match"
+  },
+  {
+   "id": "TH-03",
+   "rule": "architecture:theme-application INV1",
+   "title": "The nearest theme wins: a region held in another theme takes that theme's values",
+   "pass": true,
+   "detail": "pinned rgb(232, 241, 246) (gothic rgb(232, 241, 246)); page rgb(27, 27, 27)"
+  },
+  {
+   "id": "TH-04",
+   "rule": "architecture:theme-application INV4 · runtime switch",
+   "title": "Switching theme at runtime restyles without a reload",
+   "pass": true,
+   "detail": "rgb(27, 27, 27) → rgb(34, 91, 255), same page true"
+  },
+  {
+   "id": "TH-05",
+   "rule": "architecture:theme-application INV7",
+   "title": "Light and dark follow the system scheme live",
+   "pass": true,
+   "detail": "card rgb(255, 255, 255) → rgb(27, 27, 27)"
+  },
+  {
+   "id": "TH-06",
+   "rule": "architecture:theme-tokens (role colours per theme)",
+   "title": "A theme can set the platform roles (page background, accent colour) per theme",
+   "pass": false,
+   "detail": "forma-role-axis: -exact-background, AccentColor cannot vary by theme"
+  },
+  {
+   "id": "TH-07",
+   "rule": "architecture:component-theming-surface",
+   "title": "A theme's component-level styles reach components",
+   "pass": false,
+   "detail": "Exact's importer reads resolved tokens only; each published theme also ships component style maps (about 3–31 component entries per theme, e.g. y2k's secondary Button treatment) that have no route into Contract"
+  },
+  {
+   "id": "TH-08",
+   "rule": "architecture:icon-resolution-and-component-slots",
+   "title": "A theme's icon set reaches components",
+   "pass": false,
+   "detail": "every published theme ships an icon registry; the importer maps none of it (Forma has icon tokens, so each icon would have to be declared by hand)"
+  },
+  {
+   "id": "TH-09",
+   "rule": "architecture:theme-tokens (typography)",
+   "title": "Theme typography is inherited from the container",
+   "pass": false,
+   "detail": "forma-inherited-axis: a type or family token that varies by theme must be written on every text node, not on its container"
+  }
+ ]
+}

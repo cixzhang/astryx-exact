@@ -1,0 +1,14 @@
+{
+  "family": "charts",
+  "title": "Charts and data viz (bar chart, tooltip, data table, data palette)",
+  "astryx_components": ["Chart", "ChartTooltip", "ChartGrid", "ChartAxis"],
+  "workarounds": {
+    "CH-02": "Contract has no SVG desc element; the description is a visually hidden text linked with aria-describedby, which reads the same.",
+    "CH-03": "The data table is authored and hidden by hand.",
+    "CH-05": "The value shows on press (tap), the only handler an SVG mark takes."
+  },
+  "notes": {
+    "CH-04": "SVG marks take press only; hover is refused at compile time (lower-svg-attr), so a hover tooltip needs a manual hit test over the chart. Unchanged since Nov 9."
+  },
+  "compile_refusals": ["svg desc", "hover on SVG elements"]
+}

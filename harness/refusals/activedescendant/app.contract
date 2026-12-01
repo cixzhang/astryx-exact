@@ -1,0 +1,6 @@
+component App
+  view
+    column
+      input role="combobox" aria-expanded=true aria-controls="lb" aria-activedescendant="o1" aria-autocomplete="list" aria-label="Fruit"
+      column id="lb" role="listbox" aria-multiselectable=true
+        text "Apple" id="o1" role="option" aria-selected=true

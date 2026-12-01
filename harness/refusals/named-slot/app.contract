@@ -1,0 +1,10 @@
+component Card
+  slot
+  slot
+  view
+    column
+      children
+component App
+  view
+    Card
+      text "body"

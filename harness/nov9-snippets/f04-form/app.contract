@@ -1,0 +1,55 @@
+// Astryx Field/FormLayout yardstick: labelled inputs, a select, radio group,
+// checkbox, inline error tied by aria-describedby, aria-invalid, submit on Enter.
+shape Reply
+  ok: bool
+  error: string
+
+fn emailError(v: string): string = (v == "" ? "Email is required" : (v.includes("@") ? "" : "Enter a valid email"))
+
+component App
+  state email = ""
+  state touched = false
+  state plan = "free"
+  state size = "m"
+  state agree = false
+  state sent = 0
+  derive err = emailError(email)
+  derive showErr = touched and err != ""
+  action edit(v: string)
+    email = v
+  action blurred
+    touched = true
+  action setPlan(v: string)
+    plan = v
+  action setSize(v: string)
+    size = v
+  action setAgree(b: bool)
+    agree = b
+  action submit
+    touched = true
+    if err == "" and agree
+      sent = sent + 1
+  view
+    column padding=16 gap=12 max-width="30rem"
+      text "Email" id="email-label"
+      input type="email" value=email input=edit blur=blurred submit=submit autocomplete="email"
+        aria-labelledby="email-label" aria-invalid=(showErr ? "true" : "false") aria-describedby="email-error" aria-required=true testId="email"
+      if showErr
+        text err id="email-error" color="-exact-system-red" role="alert" testId="email-error"
+      text "Plan" id="plan-label"
+      select value=plan change=setPlan aria-labelledby="plan-label" testId="plan"
+        option "Free" value="free"
+        option "Pro" value="pro"
+      column role="radiogroup" aria-label="Size" gap=4
+        row gap=6 align-items="center"
+          input type="radio" name="size" value="s" checked=(size == "s") change=setSize aria-label="Small" testId="size-s"
+          text "Small"
+        row gap=6 align-items="center"
+          input type="radio" name="size" value="m" checked=(size == "m") change=setSize aria-label="Medium" testId="size-m"
+          text "Medium"
+      row gap=6 align-items="center"
+        input type="checkbox" checked=agree change=setAgree aria-label="I agree" testId="agree"
+        text "I agree to the terms"
+      button press=submit buttonStyle="filled" disabled=(not agree) testId="submit"
+        text "Create account"
+      text `sent=${sent}` testId="sent"

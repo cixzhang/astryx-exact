@@ -1,0 +1,30 @@
+// Astryx RichText on Exact: Exact's Markdown editor (a textarea with markup="markdown"),
+// a formatting toolbar with active state, mention atoms, and the Markdown it exports.
+atom mention prefix="@"
+
+component App
+  state theme = "neutral"
+  state body = "# Notes\n\nHello @ada, see _this_ and **that**.\n\n* one\n* two\n\n<div align=\"center\">raw html</div>\n\n| a | b |\n|---|---|\n| 1 | 2 |\n"
+  state bold = false
+  action setTheme(t: string)
+    theme = t
+    setMode("theme", t)
+  action edit(v: string)
+    body = v
+  action selected(s: MarkdownSelection)
+    bold = ` ${s.formats} `.includes(" bold ")
+  action embolden
+    format("editor", "bold")
+  view
+    column testId="root" width="100%" min-height="100%" background-color="astryx.surface.surface" color="astryx.text.primary"
+      row testId="themes" gap=4 padding=8 flex-wrap="wrap"
+        for t in ["neutral", "stone", "matcha", "y2k", "gothic", "chocolate", "butter"] key=t
+          button press=setTheme(t) testId=`theme-${t}` aria-pressed=(theme == t)
+            text t font-size=11
+      column gap=8 padding=16 testId="stage-richtext"
+        row role="toolbar" aria-label="Formatting" gap=4 testId="toolbar"
+          button press=embolden retainFocus=true aria-pressed=bold aria-label="Bold" testId="bold"
+            text "B" font-weight=700
+        textarea id="editor" value=body input=edit select=selected markup="markdown" atoms="mention" aria-label="Note" min-height=220 testId="editor"
+          border-radius="astryx.radius.element" border-width=1 border-style="solid" border-color="astryx.border" padding="astryx.space.s3" background-color="astryx.surface.surface"
+        text body testId="source" white-space="pre-wrap" font-size=11 font-family="astryx.family.code"

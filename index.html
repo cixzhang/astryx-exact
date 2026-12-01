@@ -1,4 +1,78 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Astryx × Exact coverage report</title></head>
-<body style="font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px">
-<h1>Astryx × Exact coverage report</h1><p>In progress. This page will hold the family-by-family results of running Astryx components on <a href="https://github.com/expo/exact">Exact</a>.</p>
-</body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report · Astryx × Exact</title><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--card:light-dark(#f5f5f5,#1f1f1f);--muted:light-dark(#ececec,#2a2a2a);
+--fg:light-dark(#111111,#ededed);--fg2:light-dark(#474747,#b5b5b5);--line:light-dark(#dcdcdc,#333333);--accent:light-dark(#1b1b1b,#f1f1f1);
+--link:light-dark(#0b57d0,#8ab4f8);--ok:light-dark(#1d7a32,#5fd38a);--warn:light-dark(#8a5a00,#f0b45a);--bad:light-dark(#b3261e,#ff8a80);--na:light-dark(#5f6368,#9aa0a6)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--link)}main{max-width:1080px;margin:0 auto;padding:24px 16px 64px}
+nav.top{display:flex;gap:14px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);font-size:14px;max-width:1080px;margin:0 auto}
+nav.top strong{margin-right:auto}h1{font-size:26px;line-height:1.25;margin:8px 0 6px}h2{font-size:19px;margin:32px 0 10px}h3{font-size:16px;margin:20px 0 8px}
+.lead{font-size:17px;color:var(--fg2);margin:0 0 16px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.muted{color:var(--fg2);font-size:13px}code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--fg2);font-weight:600}.pill{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:0 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.na{color:var(--na)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+figure{margin:0}figure img{max-width:100%;border:1px solid var(--line);border-radius:6px;background:repeating-conic-gradient(var(--muted) 0 25%,transparent 0 50%) 0 0/12px 12px}
+figcaption{font-size:12px;color:var(--fg2)}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
+.cell{font-variant-numeric:tabular-nums}details{margin:8px 0}summary{cursor:pointer}
+@media (max-width:640px){.trio{grid-template-columns:1fr}}
+</style></head><body>
+<nav class="top" aria-label="Site"><strong>Astryx × Exact</strong><a href="index.html">Report</a><a href="coverage.html">Coverage</a>
+<a href="audit.html">Audit scores</a><a href="method.html">Method</a><a href="https://github.com/cixzhang/astryx-exact">Repository</a></nav>
+<main>
+<h1>Can Exact express Astryx? A coverage report</h1>
+<p class="lead">We rebuilt 13 families of <a href="https://github.com/meta/astryx">Astryx</a> components in <a href="https://github.com/expo/exact">Exact</a>'s Contract language and tested each one against Astryx's current specs, its seven published themes, and its own Storybook pixels. This is feedback for the Exact team: what works, what needs a workaround, and what is blocked.</p>
+<div class="card"><strong>In short</strong><ul>
+<li><strong>Behavior mostly holds.</strong> 100 of 130 spec-rule checks pass on Exact's web host (24 of those only with an author-written workaround). Layers, sheets, tables, the combobox and Markdown round-tripping are strong.</li>
+<li><strong>Counts vs the first run (Nov 2026):</strong> by the first run's bar, 5 supported · 7 workaround · 1 blocked (Nov 9: 4 · 8 · 1). By today's stricter bar, where "supported" also needs Astryx's visuals and themes to match, 0 · 12 · 1.</li>
+<li><strong>Still weak:</strong> component APIs (no prop defaults, one slot, no context through slots), theme parts beyond tokens (component styles, icons, per-theme motion), logical CSS properties, and a few ARIA attributes. Rich text with custom nodes stays blocked.</li></ul></div>
+<h2>Results by family</h2>
+<div class="tw"><table><tr><th>Family</th><th>Nov 9</th><th>Today, Nov 9 bar</th><th>Today, strict bar</th><th>Spec checks passed</th><th>Pixels differing vs Astryx (median)</th><th>Audit score (Exact version)</th></tr><tr><td><a href="families/overlays.html">Overlays and layers</a></td><td><span class="pill ok">supported</span></td><td><span class="pill ok">supported</span></td><td><span class="pill warn">workaround</span></td>
+<td class="cell">24/28 <span class="muted">(4 by workaround)</span></td>
+<td class="cell">36%</td><td class="cell">52.6 (F)</td></tr><tr><td><a href="families/forms.html">Forms and validation</a></td><td><span class="pill ok">supported</span></td><td><span class="pill warn">workaround</span></td><td><span class="pill warn">workaround</span></td>
+<td class="cell">14/17 <span class="muted">(1 by workaround)</span></td>
+<td class="cell">44%</td><td class="cell">55.5 (F)</td></tr><tr><td><a href="families/lightbox.html">Lightbox and gestures</a></td><td><span class="pill ok">supported</span></td><td><span class="pill ok">supported</span></td><td><span class="pill warn">workaround</span></td>
+<td class="cell">6/7 <span class="muted">(2 by workaround)</span></td>
+<td class="cell">99%</td><td class="cell">65.4 (D)</td></tr><tr><td><a href="families/motion.html">Motion</a></td><td><span class="pill ok">supported</span></td><td><span class="pill warn">workaround</span></td><td><span class="pill warn">workaround</span></td>
+<td class="cell">5/7 <span class="muted">(2 by workaround)</span></td>
+<td class="cell">—</td><td class="cell">71.5 (C)</td></tr><tr><td><a href="families/table.html">Table</a></td><td><span class="pill warn">workaround</span></td><td><span class="pill ok">supported</span></td><td><span class="pill warn">workaround</span></td>
+<td class="cell">8/9 <span class="muted">(2 by workaround)</span></td>
+<td class="cell">5%</td><td class="cell">70.1 (C)</td></tr><tr><td><a href="families/reorder.html">List reorder / drag and drop</a></td><td><span class="pill warn">workaround</span></td><td><span class="pill ok">supported</span></td><td><span class="pill warn">workaround</span></td>
+<td class="cell">7/8 <span class="muted">(3 by workaround)</span></td>
+<td class="cell">3%</td><td class="cell">73.9 (C)</td></tr><tr><td><a href="families/bottomsheet.html">BottomSheet</a></td><td><span class="pill warn">workaround</span></td><td><span class="pill warn">workaround</span></td><td><span class="pill warn">workaround</span></td>
+<td class="cell">6/9 <span class="muted">(1 by workaround)</span></td>
+<td class="cell">40%</td><td class="cell">55.5 (F)</td></tr><tr><td><a href="families/charts.html">Charts and data viz</a></td><td><span class="pill warn">workaround</span></td><td><span class="pill ok">supported</span></td><td><span class="pill warn">workaround</span></td>
+<td class="cell">6/7 <span class="muted">(3 by workaround)</span></td>
+<td class="cell">22%</td><td class="cell">69.2 (D)</td></tr><tr><td><a href="families/theming.html">Theming and tokens</a></td><td><span class="pill warn">workaround</span></td><td><span class="pill warn">workaround</span></td><td><span class="pill warn">workaround</span></td>
+<td class="cell">5/9 <span class="muted">(1 by workaround)</span></td>
+<td class="cell">28%</td><td class="cell">39.0 (F)</td></tr><tr><td><a href="families/rtl.html">RTL and i18n</a></td><td><span class="pill warn">workaround</span></td><td><span class="pill warn">workaround</span></td><td><span class="pill warn">workaround</span></td>
+<td class="cell">6/8</td>
+<td class="cell">—</td><td class="cell">54.5 (F)</td></tr><tr><td><a href="families/a11y.html">Accessibility semantics</a></td><td><span class="pill warn">workaround</span></td><td><span class="pill warn">workaround</span></td><td><span class="pill warn">workaround</span></td>
+<td class="cell">6/8 <span class="muted">(4 by workaround)</span></td>
+<td class="cell">38%</td><td class="cell">45.4 (F)</td></tr><tr><td><a href="families/templates.html">Templates and composition</a></td><td><span class="pill warn">workaround</span></td><td><span class="pill warn">workaround</span></td><td><span class="pill warn">workaround</span></td>
+<td class="cell">1/6 <span class="muted">(1 by workaround)</span></td>
+<td class="cell">—</td><td class="cell">42.4 (F)</td></tr><tr><td><a href="families/richtext.html">RichText and editors</a></td><td><span class="pill bad">blocked</span></td><td><span class="pill bad">blocked</span></td><td><span class="pill bad">blocked</span></td>
+<td class="cell">6/7</td>
+<td class="cell">79%</td><td class="cell">58.6 (F)</td></tr></table></div>
+<p class="muted">"Nov 9 bar": the family's core behavior runs (at least 85% of spec checks pass, nothing blocking). "Strict bar": every counted check passes without a workaround and the median pixel difference against Astryx's Storybook render is at most 10%. Pixel differences are high everywhere partly for one shared reason, fonts (see <a href="method.html#fonts">Method</a>). Audit scores use Astryx's own rubric, adapted: see <a href="audit.html">Audit scores</a>.</p>
+<h2 id="changed">What changed since the first run (Nov 2026)</h2>
+<p>The first run used Exact at <a href="https://github.com/expo/exact/tree/94b8671f70fe2e25b307a40e7fce66dc27c9f802"><code>94b8671</code></a>; this one uses <a href="https://github.com/expo/exact/tree/a1dd8ef562d4733accd522a4c43d5990093620a7"><code>a1dd8ef</code></a> (Dec 1, 2026). Its results and method are in <a href="https://github.com/cixzhang/astryx-exact/issues/1">issue #1</a>.</p>
+<ul>
+<li><strong>Better:</strong> <code>aria-activedescendant</code> is now carried, so the single-select combobox (Typeahead) works to Astryx's spec. <code>formatNumber</code> and <code>formatDate</code> now follow the shown language (they were en-US only). Themes moved from Tamber to <strong>Forma</strong>, and Exact now ships its <strong>own Astryx theme importer</strong>: all seven published Astryx themes import, and their token values reach components exactly. A Contract test language (<code>*.test.contract</code>) and helpful diagnostics (for example, "give the dragged node touch-action=none") made the port faster.</li>
+<li><strong>Unchanged:</strong> no prop defaults, one unnamed slot, no context through slots; <code>aria-rowcount</code>, <code>aria-autocomplete</code>, <code>aria-multiselectable</code> refused; logical CSS properties refused; SVG marks take press only; horizontal reorder refused; no general rich-text editor.</li>
+<li><strong>New findings</strong> (from the stricter, spec-based checks): a backdrop press closes a menu and its dialog together; focus falls to the page body when a dialog's opener is gone; theme motion and platform roles cannot vary per theme; theme typography must be repeated on every text node; a theme's component styles and icons are not imported. Gestures (pinch, swipe) did not report through Exact's driver in our runs, where they did on Nov 9; we list them as unconfirmed rather than failed.</li>
+<li><strong>Snippets:</strong> the first run's 31 Contract snippets were recompiled as they were. 17 of the 19 that compiled then still compile; the theme snippet fails because Tamber was replaced by Forma, and the RTL snippet now needs its strings files, which were not kept with it. The 12 that were refused are still refused, for the same reasons (<a href="https://github.com/cixzhang/astryx-exact/blob/main/results/nov9-recompile.txt">log</a>).</li>
+</ul>
+<h2>What is still weak, as feedback for Exact</h2>
+<ol>
+<li><strong>Component APIs for a design system.</strong> Prop defaults, more than one named slot, and a way for a group to pass size or variant to its slotted children would let Astryx's API be expressed directly. Today every caller passes every prop, and ButtonGroup-style cascades are impossible.</li>
+<li><strong>Theme parts beyond tokens.</strong> The importer maps 279–280 tokens per theme exactly, but not component style maps, icon sets, per-theme motion, or per-theme role colours; and a theme's type must be written on each text node.</li>
+<li><strong>Layer details.</strong> One outside press should close only the topmost layer; focus should not fall to the page body; a hover tooltip should take Escape; anchored layers should keep a viewport gutter.</li>
+<li><strong>A few ARIA attributes and logical properties</strong> (<code>aria-rowcount/rowindex</code>, <code>aria-autocomplete</code>, <code>aria-multiselectable</code>, mixed checkboxes, <code>padding-inline-start</code> and kin) would close several Table, combobox and RTL gaps at once.</li>
+<li><strong>Rich text.</strong> Markdown editing round-trips byte for byte (a real strength), but custom nodes, embeds and editable tables have no route.</li>
+</ol>
+<h2>Surfaces</h2>
+<p>All results above are from Exact's web host in Chromium. Native hosts (Linux headless, macOS, iOS Simulator) are built and driven by this repository's GitHub Actions workflow; see <a href="coverage.html#surfaces">Coverage → surfaces</a> for what ran.</p>
+<p class="muted">Sources: <a href="https://github.com/expo/exact/tree/a1dd8ef562d4733accd522a4c43d5990093620a7">expo/exact a1dd8ef</a> (MIT), <a href="https://github.com/meta/astryx/tree/d40cac5fb527469bb048a7a8092a0e7d36df7ac4">meta/astryx d40cac5</a> (MIT), the Astryx <a href="https://github.com/meta/astryx/wiki/Component-Audit-Rubric">Component Audit Rubric</a>. Everything here is reproducible from those public sources; see <a href="method.html">Method</a>.</p>
+</main></body></html>

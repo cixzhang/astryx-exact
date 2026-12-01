@@ -1,0 +1,69 @@
+{
+ "family": "bottomsheet",
+ "surface": "web",
+ "rows": [
+  {
+   "id": "BS-01",
+   "rule": "component:BottomSheet (presentation)",
+   "title": "At phone width the sheet attaches to the bottom edge at a partial (medium) height",
+   "pass": true,
+   "detail": "sheet y 428–844, height 416 of 844"
+  },
+  {
+   "id": "BS-02",
+   "rule": "family:overlay-dismissal FR2 · FR9",
+   "title": "Escape closes the sheet and focus returns to the opener",
+   "pass": true,
+   "detail": "opened true, closed true, focus open-sheet"
+  },
+  {
+   "id": "BS-03",
+   "rule": "component:BottomSheet AR3",
+   "title": "The page under the sheet is hidden from assistive technology while the sheet is up",
+   "pass": true,
+   "detail": "page button exposed: false"
+  },
+  {
+   "id": "BS-04",
+   "rule": "component:BottomSheet AR1",
+   "title": "The sheet body is a keyboard scroll path: it takes focus and scrolls with the arrow keys",
+   "pass": true,
+   "detail": "focus sheet-body, scrollTop 0 → 276"
+  },
+  {
+   "id": "BS-05",
+   "rule": "component:BottomSheet AR4 · BottomSheetSwitcher AR3",
+   "title": "A sheet over a sheet: closing the top one returns focus to its opener in the sheet below",
+   "pass": true,
+   "detail": "second opened true, first still up true, focus open-more"
+  },
+  {
+   "id": "BS-06",
+   "rule": "component:BottomSheet (snap points)",
+   "title": "A presented sheet can be dragged between its snap points (medium → large)",
+   "pass": false,
+   "detail": "height 416 → 416 (Exact docs: on a narrow web window the sheet stays at its height, no drag between heights)"
+  },
+  {
+   "id": "BS-07",
+   "rule": "component:BottomSheet (snap points, hand-built)",
+   "title": "Through Exact's driver: a hand-built sheet's handle drag snaps to the next height",
+   "pass": false,
+   "detail": "height after drag: 200"
+  },
+  {
+   "id": "BS-08",
+   "rule": "WCAG 2.2 SC 2.5.7 (non-drag alternative)",
+   "title": "Resizing has a non-drag alternative (a button sets the next height)",
+   "pass": true,
+   "detail": "height=400"
+  },
+  {
+   "id": "BS-09",
+   "rule": "family:overlay-dismissal FR10 (info sheet backdrop)",
+   "title": "A press on the dimmed page above the sheet dismisses it",
+   "pass": false,
+   "detail": "closed by a press above it: false"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+// Astryx reorderable also reorders horizontal strips (tabs, tokens) and grids.
+component App
+  state items = ["A", "B", "C"]
+  action drop(key: string, before: option<string>)
+    items = items
+  view
+    list id="strip" virtualized=true display="flex" flex-direction="row" height=48 reorderdrop=drop
+      for it in items key=it
+        row
+          text it
+          view reorderFor="strip"
+            image "symbol:reorder"

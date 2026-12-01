@@ -1,0 +1,43 @@
+// Astryx Popover/DropdownMenu/Dialog yardstick: an anchored popover with flip
+// fallbacks and light dismiss, a menu with a checked item, a modal dialog
+// that holds a nested popover and a toast-like manual popover above it.
+component App
+  state sort = "name"
+  state saved = 0
+  action pick(by: string)
+    sort = by
+  action save
+    saved = saved + 1
+  action closed
+    saved = saved
+  view
+    column padding=16 gap=12
+      button popovertarget="info" testId="open-info"
+        text "Details"
+      column id="info" popover="auto" position-area="bottom span-right"
+        position-try-fallbacks="flip-block, flip-inline, flip-block flip-inline"
+        padding=12 gap=8 aria-label="Details" testId="info"
+        text "Anchored to its invoker"
+        input aria-label="Inside the popover" testId="info-field"
+      button popovertarget="sort-menu" aria-label="Sort" testId="open-menu"
+        text "Sort"
+      column id="sort-menu" popover="auto" role="menu" aria-label="Sort by"
+        button press=pick("name") role="menuitemradio" aria-checked=(sort == "name") popovertarget="sort-menu" popovertargetaction="hide" testId="by-name"
+          text "Name"
+        button press=pick("date") role="menuitemradio" aria-checked=(sort == "date") popovertarget="sort-menu" popovertargetaction="hide" testId="by-date"
+          text "Date"
+      button commandfor="edit" command="show-modal" testId="open-dialog"
+        text "Edit"
+      dialog id="edit" aria-label="Edit item" close=closed testId="dialog"
+        column gap=8 padding=16
+          input aria-label="Title" autofocus=true testId="title"
+          button popovertarget="help" testId="open-help"
+            text "Help"
+          column id="help" popover="auto" position-area="top" padding=8 testId="help"
+            text "Nested popover inside the modal dialog"
+          row gap=8
+            button press=save commandfor="edit" command="close" buttonStyle="filled" testId="save"
+              text "Save"
+            button commandfor="edit" command="close" testId="cancel"
+              text "Cancel"
+      text `sort=${sort} saved=${saved}` testId="out"

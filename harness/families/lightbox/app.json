@@ -1,0 +1,20 @@
+{
+  "$schema": ".exact/checkout/scripts/app.schema.json",
+  "name": "-",
+  "short_name": "-",
+  "id": "com.example.ax--",
+  "start_url": "/",
+  "display": "standalone",
+  "app": {
+    "id": "com.example.ax--",
+    "name": "-"
+  },
+  "host": {
+    "web": {}
+  },
+  "deploy": {
+    "store": {
+      "web": "0"
+    }
+  }
+}

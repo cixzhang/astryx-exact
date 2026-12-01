@@ -1,0 +1,76 @@
+{
+ "family": "lightbox",
+ "surface": "web",
+ "rows": [
+  {
+   "id": "LB-01",
+   "rule": "component:Lightbox AR4",
+   "title": "The viewer is a modal dialog named by the photo's alt text, and the photo carries that alt",
+   "pass": true,
+   "detail": "dialog \"Blue to green gradient\", modal true, image alt found true"
+  },
+  {
+   "id": "LB-02",
+   "rule": "component:Lightbox AR3",
+   "title": "Escape closes the viewer and focus returns to the thumbnail that opened it",
+   "pass": true,
+   "detail": "open false, focus thumb-1"
+  },
+  {
+   "id": "LB-03",
+   "rule": "component:Lightbox AR3 · AR4",
+   "title": "ArrowRight pages to the next photo and the new position is announced",
+   "pass": true,
+   "detail": "page=1 scale=1; announced \"2 of 3\""
+  },
+  {
+   "id": "LB-04",
+   "rule": "component:Lightbox AR3 (zoom keys)",
+   "title": "+ zooms in and 0 returns to the fitted size",
+   "pass": true,
+   "detail": "page=0 scale=1.5 → page=0 scale=1"
+  },
+  {
+   "id": "LB-05",
+   "rule": "component:Lightbox AR1 · AR2",
+   "title": "Next and Previous buttons page without any drag or swipe",
+   "pass": true,
+   "detail": "page=1 scale=1 → page=0 scale=1"
+  },
+  {
+   "id": "LB-06",
+   "rule": "component:Lightbox AR1 (double-click zoom)",
+   "title": "Double-click zooms in and double-click again returns to fitted",
+   "pass": false,
+   "detail": "page=0 scale=1 → page=0 scale=1"
+  },
+  {
+   "id": "LB-07",
+   "rule": "component:Lightbox (pinch zoom)",
+   "title": "Through Exact's driver: a pinch zooms the photo",
+   "pass": false,
+   "detail": "scale 1"
+  },
+  {
+   "id": "LB-08",
+   "rule": "component:Lightbox ORD1",
+   "title": "Through Exact's driver: a drag on a zoomed photo pans it and does not page",
+   "pass": true,
+   "detail": "page 0"
+  },
+  {
+   "id": "LB-09",
+   "rule": "component:Lightbox (swipe paging)",
+   "title": "Through Exact's driver: a quick horizontal drag (swipe) on the fitted photo pages to the next one",
+   "pass": false,
+   "detail": "page 0"
+  },
+  {
+   "id": "LB-10",
+   "rule": "component:Lightbox AR3 (focus contained)",
+   "title": "Tab stays inside the open viewer",
+   "pass": true,
+   "detail": "contained"
+  }
+ ]
+}

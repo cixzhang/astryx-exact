@@ -1,0 +1,64 @@
+// Astryx accessibility semantics on Exact: an owned-field combobox (Typeahead) per AST-075,
+// with aria-activedescendant, expanded state, arrow keys, pointer, and an announced count.
+fn pick(xs: string[], i: number): string = match xs.at(i) { case some(v) => v, case none => "" }
+
+component App
+  state theme = "neutral"
+  state query = ""
+  state open = false
+  state active = -1
+  state picked = ""
+  state count = ""
+  derive all = ["Apple", "Apricot", "Banana", "Blueberry", "Cherry", "Grape", "Mango"]
+  derive opts = all.filter(f => f.toLowerCase().startsWith(query.toLowerCase()))
+  action setTheme(t: string)
+    theme = t
+    setMode("theme", t)
+  action edit(v: string)
+    let n = all.filter(f => f.toLowerCase().startsWith(v.toLowerCase())).length
+    query = v
+    open = v != "" and n > 0
+    active = -1
+    count = (n == 0 ? "No results" : `${n} results`)
+  action key(e: string)
+    if e == "ArrowDown"
+      open = opts.length > 0
+      active = min(opts.length - 1, active + 1)
+    if e == "ArrowUp"
+      active = max(0, active - 1)
+    if e == "Escape"
+      open = false
+      active = -1
+    if e == "Enter" and active >= 0
+      picked = pick(opts, active)
+      query = pick(opts, active)
+      open = false
+      active = -1
+  action hoverOpt(i: number, on: bool)
+    if on
+      active = i
+  action choose(i: number)
+    picked = pick(opts, i)
+    query = pick(opts, i)
+    open = false
+    active = -1
+  view
+    column testId="root" width="100%" min-height="100%" background-color="astryx.surface.surface" color="astryx.text.primary"
+      row testId="themes" gap=4 padding=8 flex-wrap="wrap"
+        for t in ["neutral", "stone", "matcha", "y2k", "gothic", "chocolate", "butter"] key=t
+          button press=setTheme(t) testId=`theme-${t}` aria-pressed=(theme == t)
+            text t font-size=11
+      text picked testId="picked" font-size=11 padding-left=8
+      text count role="status" aria-live="polite" testId="count" font-size=11 padding-left=8
+      column padding=16 gap="astryx.space.s1" width=320 testId="stage-typeahead"
+        text "Fruit" id="fruit-label" font="astryx.type.label" font-weight="astryx.weight.semibold" font-family="astryx.family.body"
+        input id="fruit" role="combobox" aria-labelledby="fruit-label" aria-expanded=open aria-controls=(open ? "fruit-list" : "")
+          aria-activedescendant=(active >= 0 ? `opt-${active}` : "") value=query input=edit key=key testId="field" placeholder="Search fruit"
+          height="astryx.size.element-md" box-sizing="border-box" padding-left="astryx.space.s3" padding-right="astryx.space.s3"
+          border-radius="astryx.radius.element" background-color="astryx.surface.surface" border-width=1 border-style="solid" border-color="astryx.border" font="astryx.type.body" font-family="astryx.family.body"
+        if open
+          column id="fruit-list" role="listbox" aria-label="Fruit" testId="listbox" padding="astryx.space.s1" border-radius="astryx.radius.container" background-color="astryx.surface.popover" box-shadow="astryx.shadow.med"
+            for o, i in opts key=o
+              row id=`opt-${i}` role="option" aria-selected=(i == active) hover=hoverOpt(i) press=choose(i) retainFocus=true testId=`opt-${i}` height=32 padding-left=8 align-items="center" border-radius=8
+                background-color=(i == active ? "astryx.overlay.hover" : "transparent")
+                text o font="astryx.type.body" font-family="astryx.family.body"

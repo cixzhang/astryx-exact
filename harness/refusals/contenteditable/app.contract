@@ -1,0 +1,4 @@
+component App
+  view
+    column contenteditable=true role="textbox" aria-multiline=true
+      text "x"

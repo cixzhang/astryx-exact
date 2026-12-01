@@ -1,0 +1,7 @@
+// Astryx overrides tokens per subtree with inline CSS custom properties
+// (style={{'--color-accent': x}}) and computed values at runtime.
+component App
+  state hue = "#ff0000"
+  view
+    column --accent=hue padding=16
+      text "Uses a runtime custom property" color="var(--accent)"

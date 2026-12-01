@@ -1,0 +1,14 @@
+// Astryx Card/Dialog take named slots (header, footer, actions) and render props.
+component App
+  view
+    Card()
+      header
+        text "Title"
+
+component Card
+  slot header
+  slot footer
+  view
+    column
+      children header
+      children footer

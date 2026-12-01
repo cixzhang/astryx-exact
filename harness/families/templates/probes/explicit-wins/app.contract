@@ -1,0 +1,16 @@
+component App
+  provide
+    ctxSize = "md"
+  view
+    column
+      Btn(label="Save", size=some("lg"))
+      Btn(label="Cancel", size=none)
+component Btn
+  inject
+    ctxSize: string
+  props
+    label: string
+    size: option<string>
+  view
+    button testId=label
+      text `${label}:${match size { case some(s) => s, case none => ctxSize }}`

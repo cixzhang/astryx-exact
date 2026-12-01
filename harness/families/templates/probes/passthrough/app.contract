@@ -1,0 +1,10 @@
+component App
+  view
+    column
+      Btn(label="Save", testId="save", aria-describedby="hint")
+component Btn
+  props
+    label: string
+  view
+    button
+      text label

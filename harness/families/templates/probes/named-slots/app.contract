@@ -1,0 +1,12 @@
+component App
+  view
+    Card(title="T")
+      text "body"
+component Card
+  props
+    title: string
+  slot
+  slot start
+  view
+    column
+      children

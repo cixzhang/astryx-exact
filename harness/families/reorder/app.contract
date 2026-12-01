@@ -1,0 +1,44 @@
+// Astryx List reorder on Exact: a handle per row, pointer and keyboard paths.
+fn without(xs: string[], key: string): string[] = xs.filter(x => x != key)
+fn insertBefore(xs: string[], key: string, b: string): string[] = xs.slice(0, xs.indexOf(b)).concat([key]).concat(xs.slice(xs.indexOf(b)))
+fn moveUp(xs: string[], i: number): string[] = xs.slice(0, i - 1).concat(xs.slice(i, i + 1)).concat(xs.slice(i - 1, i)).concat(xs.slice(i + 1))
+
+component App
+  state theme = "neutral"
+  state items = ["Inbox", "Sent", "Drafts", "Archive", "Spam", "Trash"]
+  state drops = 0
+  state announce = ""
+  action setTheme(t: string)
+    theme = t
+    setMode("theme", t)
+  action drop(key: string, before: option<string>)
+    drops = drops + 1
+    match before
+      case some(b)
+        items = insertBefore(without(items, key), key, b)
+      case none
+        items = without(items, key).concat([key])
+  action keyMove(key: string, e: string)
+    let i = items.indexOf(key)
+    if e == "ArrowUp" and i > 0
+      items = moveUp(items, i)
+      announce = `${key} moved up`
+    if e == "ArrowDown" and i < items.length - 1
+      items = moveUp(items, i + 1)
+      announce = `${key} moved down`
+  view
+    column testId="root" width="100%" min-height="100%" background-color="astryx.surface.surface" color="astryx.text.primary"
+      row testId="themes" gap=4 padding=8 flex-wrap="wrap"
+        for t in ["neutral", "stone", "matcha", "y2k", "gothic", "chocolate", "butter"] key=t
+          button press=setTheme(t) testId=`theme-${t}` aria-pressed=(theme == t)
+            text t font-size=11
+      text items.join(",") testId="order" font-size=11 padding-left=8
+      text `${drops}` testId="drops" font-size=11 padding-left=8
+      text announce role="status" aria-live="polite" testId="announce" font-size=11 padding-left=8
+      column testId="stage-list" padding=16
+        list id="tasks" virtualized=true reorderdrop=drop height=222 testId="list" aria-label="Tasks"
+          for it in items key=it
+            row gap="astryx.space.s3" align-items="center" height=37 padding-left="astryx.space.s3" padding-right="astryx.space.s3" testId=`row-${it}`
+              text it flex=1 font="astryx.type.body" font-family="astryx.family.body"
+              view reorderFor="tasks" touch-action="none" tabindex=0 key=keyMove(it) role="button" aria-label=`Reorder ${it}` testId=`grip-${it}` color="astryx.icon.secondary"
+                image "symbol:reorder"

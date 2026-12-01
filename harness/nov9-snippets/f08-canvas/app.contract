@@ -1,0 +1,7 @@
+// Canvas 2D (Astryx charts use WebGL for dense marks): a canvas surface bound to a fn.
+component App
+  state points = "10,10 50,80 90,30"
+  action stroke(e: PointerEvent)
+    points = `${points} ${e.offsetX},${e.offsetY}`
+  view
+    canvas surface=ink(points) width=300 height=200 pointermove=stroke touch-action="none" aria-label="Drawing" testId="canvas"

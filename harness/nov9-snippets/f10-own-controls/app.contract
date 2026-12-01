@@ -1,0 +1,14 @@
+// Astryx's own look on controls: a painted switch/checkbox/select and a custom button,
+// overriding the platform's controls.
+component App
+  state on = false
+  action setOn(b: bool)
+    on = b
+  view
+    column padding=16 gap=12
+      button background-color="#0064e0" color="#ffffff" border-radius=8 padding="8px 16px" testId="brand-button"
+        text "Astryx button"
+      input type="checkbox" switch checked=on change=setOn appearance="none" width=44 height=24 border-radius=12 background-color=(on ? "#0064e0" : "#ccd0d5") aria-label="Wi-Fi" testId="switch"
+      input type="checkbox" checked=on change=setOn accent-color="#0064e0" aria-label="Agree" testId="check"
+      select value="a" appearance="none" border-radius=8 background-color="#f5f6f8" padding=8 testId="select"
+        option "A" value="a"

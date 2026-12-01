@@ -1,0 +1,2 @@
+test "group size reaches its slotted item"
+  expect text "sz" == "sm"

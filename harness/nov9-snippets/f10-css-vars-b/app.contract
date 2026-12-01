@@ -1,0 +1,6 @@
+// Workaround: the runtime colour goes straight onto the node (no custom property cascade).
+component App
+  state hue = "#ff0000"
+  view
+    column padding=16
+      text "Computed colour on the node" color=hue

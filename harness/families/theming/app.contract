@@ -1,0 +1,26 @@
+// Astryx theming on Exact: the seven published themes as one app axis, a nested region
+// held in another theme, runtime switching, and light/dark following the system.
+component App
+  state theme = "neutral"
+  action setTheme(t: string)
+    theme = t
+    setMode("theme", t)
+  view
+    column testId="root" width="100%" min-height="100%" background-color="astryx.surface.surface" color="astryx.text.primary"
+      row testId="themes" gap=4 padding=8 flex-wrap="wrap"
+        for t in ["neutral", "stone", "matcha", "y2k", "gothic", "chocolate", "butter"] key=t
+          button press=setTheme(t) testId=`theme-${t}` aria-pressed=(theme == t)
+            text t font-size=11
+      row padding=16 gap=16 align-items="flex-start" flex-wrap="wrap"
+        column testId="card" width=280 padding="astryx.space.s4" gap="astryx.space.s3" border-radius="astryx.radius.container" background-color="astryx.surface.card" box-shadow="astryx.shadow.low"
+          text "Card title" role="heading" aria-level=3 font="astryx.type.heading-5" font-family="astryx.family.heading"
+          text "Body copy in the theme's body type." font="astryx.type.body" font-family="astryx.family.body" color="astryx.text.secondary"
+          row gap="astryx.space.s2"
+            button testId="primary" height="astryx.size.element-md" padding-left="astryx.space.s3" padding-right="astryx.space.s3" border-radius="astryx.radius.element" background-color="astryx.accent" border-width=0
+              text "Primary Button" color="astryx.on-accent" font="astryx.type.label" font-family="astryx.family.body"
+            button testId="secondary" height="astryx.size.element-md" padding-left="astryx.space.s3" padding-right="astryx.space.s3" border-radius="astryx.radius.element" background-color="astryx.neutral" border-width=0
+              text "Secondary" font="astryx.type.label" font-family="astryx.family.body"
+        column testId="pinned" -exact-mode="theme=gothic" width=280 padding="astryx.space.s4" gap="astryx.space.s3" border-radius="astryx.radius.container" background-color="astryx.surface.card" box-shadow="astryx.shadow.low"
+          text "Held in gothic" role="heading" aria-level=3 font="astryx.type.heading-5" font-family="astryx.family.heading"
+          button testId="pinned-primary" height="astryx.size.element-md" padding-left="astryx.space.s3" padding-right="astryx.space.s3" border-radius="astryx.radius.element" background-color="astryx.accent" border-width=0
+            text "Primary" color="astryx.on-accent" font="astryx.type.label" font-family="astryx.family.body"

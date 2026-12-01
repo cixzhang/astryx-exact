@@ -1,0 +1,62 @@
+{
+ "family": "a11y",
+ "surface": "web",
+ "rows": [
+  {
+   "id": "AX-01",
+   "rule": "spec:AST-075 FR1",
+   "title": "ArrowDown moves the active option while focus stays in the field (aria-activedescendant names it); none while no option is active",
+   "pass": true,
+   "detail": "before: \"\"; after 2× ArrowDown: opt-1 (rendered true); focus field"
+  },
+  {
+   "id": "AX-02",
+   "rule": "spec:AST-075 FR2",
+   "title": "aria-expanded follows the list, and aria-controls names the listbox only while it is shown",
+   "pass": true,
+   "detail": "closed expanded=false controls=\"\"; open expanded=true controls=fruit-list"
+  },
+  {
+   "id": "AX-03",
+   "rule": "spec:AST-075 FR3",
+   "title": "Roles: a named combobox, a named listbox of options, aria-selected on the active option",
+   "pass": true,
+   "detail": "combobox \"Fruit\", listbox \"Fruit\", selected options 1"
+  },
+  {
+   "id": "AX-04",
+   "rule": "spec:AST-075 FR3 (aria-autocomplete)",
+   "title": "The field can declare aria-autocomplete=\"list\"",
+   "pass": false,
+   "detail": "refused: \"aria-autocomplete is ARIA's, and Contract does not carry it yet\""
+  },
+  {
+   "id": "AX-05",
+   "rule": "spec:AST-075 FR4",
+   "title": "Enter picks the active option; Escape hides the list",
+   "pass": true,
+   "detail": "picked Blueberry; list after Escape false"
+  },
+  {
+   "id": "AX-06",
+   "rule": "spec:AST-075 FR6",
+   "title": "Pointer: hovering an option makes it active without moving focus; pressing picks it and the field keeps focus",
+   "pass": true,
+   "detail": "active after hover opt-1; picked Apricot; focus field"
+  },
+  {
+   "id": "AX-07",
+   "rule": "spec:AST-075 FR7 · spec:AST-086 FR9",
+   "title": "A new query's result count is announced politely",
+   "pass": true,
+   "detail": "\"2 results\" in a polite region (authored: one region per field, where the spec asks for the shared announcer)"
+  },
+  {
+   "id": "AX-08",
+   "rule": "component:MultiSelector (aria-multiselectable)",
+   "title": "A multi-select listbox can declare aria-multiselectable",
+   "pass": false,
+   "detail": "refused: \"aria-multiselectable is ARIA's, and Contract does not carry it yet\""
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+// Astryx components rely on optional props with defaults (variant="primary").
+component Button
+  props
+    label: string
+    variant: string = "primary"
+  view
+    button
+      text label
+
+component App
+  view
+    Button(label="Go")

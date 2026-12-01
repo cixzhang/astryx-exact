@@ -1,0 +1,10 @@
+// Astryx Table virtualization: a 10,000-row table whose rows window.
+// Only `list virtualized=true` windows; try the table semantics on it.
+component App
+  state ids = range(10000)
+  view
+    list virtualized=true role="table" aria-rowcount=10000 height=400 estimated-item-height=32 testId="grid"
+      for i in ids key=i
+        row role="row" aria-rowindex=(i + 1)
+          text `Row ${i}` role="cell" flex=1
+          text `${i * 3}` role="cell"

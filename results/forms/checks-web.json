@@ -1,0 +1,125 @@
+{
+ "family": "forms",
+ "surface": "web",
+ "rows": [
+  {
+   "id": "FO-01",
+   "rule": "component:Field AR1",
+   "title": "The text input is named by its visible label",
+   "pass": true,
+   "detail": "textbox name: Name"
+  },
+  {
+   "id": "FO-02",
+   "rule": "component:Field AR1 (native association)",
+   "title": "Pressing the label focuses its field (a native label association)",
+   "pass": false,
+   "detail": "focus after label press: BODY"
+  },
+  {
+   "id": "FO-03",
+   "rule": "component:Field AR2",
+   "title": "The description stays out of the name and is referenced as a description",
+   "pass": true,
+   "detail": "name \"Name\", described by \"Your full name, as on your ID. | \""
+  },
+  {
+   "id": "FO-04",
+   "rule": "component:TextInput AR2",
+   "title": "aria-required is set when required; aria-invalid is set after a failed submit",
+   "pass": true,
+   "detail": "required true; invalid before false, after true"
+  },
+  {
+   "id": "FO-05",
+   "rule": "component:Field AR3 · FieldStatus AR1",
+   "title": "Status text is announced through a live region that exists before the error appears",
+   "pass": true,
+   "detail": "region before error true; holds message after true"
+  },
+  {
+   "id": "FO-06",
+   "rule": "component:TextInput AR4 · FieldStatus AR3 · AR4",
+   "title": "An error shows a glyph as well as colour, and the glyph is hidden from assistive technology",
+   "pass": true,
+   "detail": "{\"vis\":true,\"hidden\":true}"
+  },
+  {
+   "id": "FO-07",
+   "rule": "component:Field (status in description)",
+   "title": "After a failed submit the error is part of the field's description",
+   "pass": true,
+   "detail": "described by \"Your full name, as on your ID. | Name is required\""
+  },
+  {
+   "id": "FO-08",
+   "rule": "component:FieldStatus AR6 · Field",
+   "title": "A submit with an empty required field moves focus to that field",
+   "pass": true,
+   "detail": "focus: name-input"
+  },
+  {
+   "id": "FO-09",
+   "rule": "component:CheckboxInput AR1",
+   "title": "The checkbox is a native checkbox with its name and checked state",
+   "pass": true,
+   "detail": "checked false → true"
+  },
+  {
+   "id": "FO-10",
+   "rule": "component:CheckboxInput AR1 (mixed)",
+   "title": "A \"select all\" checkbox can expose the mixed state",
+   "pass": false,
+   "detail": "checked = false"
+  },
+  {
+   "id": "FO-11",
+   "rule": "component:CheckboxInput AR2",
+   "title": "Space toggles the checkbox and focus stays on it",
+   "pass": true,
+   "detail": "checked true, focus agree"
+  },
+  {
+   "id": "FO-12",
+   "rule": "component:CheckboxInput (label press)",
+   "title": "Pressing the checkbox's label toggles it",
+   "pass": true,
+   "detail": "checked after label press: true"
+  },
+  {
+   "id": "FO-13",
+   "rule": "component:CheckboxInput AR3",
+   "title": "Keyboard focus on the checkbox is visibly marked",
+   "pass": true,
+   "detail": "{\"fv\":true,\"outline\":\"auto 1px\",\"shadow\":\"none\"}"
+  },
+  {
+   "id": "FO-14",
+   "rule": "spec:AST-085 FR1 · TextInput AR3 · family:input-fields FR4",
+   "title": "A disabled field with a reason stays reachable by keyboard so the reason can be read",
+   "pass": false,
+   "detail": "skipped by Tab (native disabled)"
+  },
+  {
+   "id": "FO-15",
+   "rule": "family:input-fields FR12 · TextInput AR6",
+   "title": "The search field asks for a Search key and turns autocorrection off",
+   "pass": true,
+   "detail": "{\"type\":\"search\",\"hint\":\"search\",\"autocorrect\":\"off\",\"spellcheck\":\"false\"}"
+  },
+  {
+   "id": "FO-16",
+   "rule": "family:input-fields FR1",
+   "title": "The field keeps its inline size between the default and error states",
+   "pass": true,
+   "detail": "992 → 992"
+  },
+  {
+   "id": "FO-17",
+   "rule": "family:input-fields (Enter submits)",
+   "title": "Enter in the field submits",
+   "pass": true,
+   "detail": "status \"Name is required\""
+  }
+ ]
+}

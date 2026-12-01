@@ -1,0 +1,14 @@
+{
+  "family": "theming",
+  "title": "Theming and tokens (seven published Astryx themes, light and dark)",
+  "astryx_components": ["Theme", "theme packages"],
+  "workarounds": {
+    "TH-02": "The seven themes are folded onto one app axis by our script; Exact's importer maps one theme at a time."
+  },
+  "notes": {
+    "TH-06": "Role overrides (page background, platform accent) cannot vary by an app axis (forma-role-axis); unchanged in substance since Nov 9.",
+    "TH-07": "Themes' component style maps are not imported.",
+    "TH-08": "Themes' icon registries are not imported.",
+    "TH-09": "Theme-varying type must be repeated on every text node (forma-inherited-axis)."
+  }
+}

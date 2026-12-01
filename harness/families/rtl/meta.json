@@ -1,0 +1,13 @@
+{
+  "family": "rtl",
+  "title": "RTL and i18n (direction, mirroring, strings, number and date formats)",
+  "astryx_components": ["InternationalizationProvider", "direction-aware layout"],
+  "workarounds": {},
+  "notes": {
+    "RT-01": "Direction comes from the strings table the app shows (strings/ar.json), not from the browser locale.",
+    "RT-05": "New since Nov 9: formatNumber and formatDate now follow the shown strings table (Nov 9 they stayed en-US).",
+    "RT-07": "Logical CSS properties are still refused: one-sided spacing needs a left/right branch on direction.",
+    "RT-08": "A physical margin-left=auto puts the trailing action at the end in left to right only; right to left needs an authored branch."
+  },
+  "compile_refusals": ["padding-inline-start / margin-inline-end / border-inline-start / inset-inline-start"]
+}

@@ -1,0 +1,55 @@
+{
+ "family": "richtext",
+ "surface": "web",
+ "rows": [
+  {
+   "id": "RI-01",
+   "rule": "spec:AST-062 FR1 · FR4",
+   "title": "Unchanged content exports the authored bytes (underscore emphasis, * bullets, trailing newline kept)",
+   "pass": true,
+   "detail": "byte-identical"
+  },
+  {
+   "id": "RI-02",
+   "rule": "spec:AST-062 FR2 · FR3",
+   "title": "Making one word bold changes only that word's bytes",
+   "pass": true,
+   "detail": "only \"Hello\" changed"
+  },
+  {
+   "id": "RI-03",
+   "rule": "spec:AST-062 FR5",
+   "title": "Unsupported source (raw HTML, a table) is kept, never dropped",
+   "pass": true,
+   "detail": "html kept true, table kept true"
+  },
+  {
+   "id": "RI-04",
+   "rule": "component:RichTextEditorToolbar (active state)",
+   "title": "The Bold button reports pressed when the caret is in bold text",
+   "pass": true,
+   "detail": "aria-pressed true inside **that**"
+  },
+  {
+   "id": "RI-05",
+   "rule": "component:RichTextEditor (accessible field)",
+   "title": "The editor is a named, multi-line text field",
+   "pass": true,
+   "detail": "textbox \"Note\", multiline true"
+  },
+  {
+   "id": "RI-06",
+   "rule": "spec:AST-064 (Markdown plugins) · RichText custom nodes",
+   "title": "Custom block nodes (an embed, an editable table) can be authored in the editor",
+   "pass": false,
+   "detail": "no document model: the format() commands are a fixed list; contenteditable refused (lower-unknown-attr)"
+  },
+  {
+   "id": "RI-07",
+   "rule": "component:RichTextEditor (mentions)",
+   "title": "Mentions render as atoms in the editor",
+   "pass": true,
+   "detail": "@ada present in the editor surface"
+  }
+ ]
+}

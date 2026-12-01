@@ -1,0 +1,11 @@
+// Astryx Typeahead/Combobox: input keeps focus, aria-activedescendant points at the
+// highlighted option of a listbox (aria-autocomplete, aria-multiselectable for MultiSelector).
+component App
+  state q = ""
+  action edit(v: string)
+    q = v
+  view
+    column
+      input value=q input=edit role="combobox" aria-expanded=true aria-controls="opts" aria-activedescendant="opt-1" aria-autocomplete="list" aria-label="City"
+      column id="opts" role="listbox" aria-multiselectable=true
+        text "Paris" role="option" id="opt-1" aria-selected=true

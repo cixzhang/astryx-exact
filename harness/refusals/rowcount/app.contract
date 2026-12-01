@@ -1,0 +1,7 @@
+component App
+  view
+    table aria-rowcount=1000
+      tbody
+        tr aria-rowindex=5
+          td
+            text "x"

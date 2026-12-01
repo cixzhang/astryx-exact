@@ -1,0 +1,17 @@
+{
+  "family": "templates",
+  "title": "Templates and composition (component APIs, slots, context, defaults)",
+  "astryx_components": ["ButtonGroup/InputGroup size cascade", "component slots", "page templates"],
+  "workarounds": {
+    "TE-02": "Optional props are option<…> and resolved with match at each read."
+  },
+  "informational": {
+    "TE-07": "Astryx's template-authoring record is a draft; shown for information, not counted."
+  },
+  "notes": {
+    "TE-01": "Slot content keeps its caller's lexical providers by design, so a group cannot set the size or variant of the buttons placed in it. Unchanged since Nov 9.",
+    "TE-03": "Props still have no defaults.",
+    "TE-04": "Still one unnamed slot per component.",
+    "TE-05": "No attribute passthrough: every attribute a caller may set must be a declared prop."
+  }
+}

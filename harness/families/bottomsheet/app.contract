@@ -1,0 +1,67 @@
+// Astryx BottomSheet on Exact: a route presented as a sheet with detents, and a hand-built
+// sheet whose height follows its handle and snaps with release velocity.
+fn snap(h: number, v: number): number = (v < -500 ? 600 : (v > 500 ? 200 : (h > 480 ? 600 : (h > 300 ? 400 : 200))))
+routes nav
+  home "/"
+    details "/details"
+    more "/more"
+component App
+  state theme = "neutral"
+  state height = 200
+  state handOpen = false
+  action setTheme(t: string)
+    theme = t
+    setMode("theme", t)
+  action openSheet
+    nav = push(nav, "/details")
+  action openMore
+    nav = push(nav, "/more")
+  action back
+    nav = back(nav)
+  action released(h: number, v: number)
+    height = snap(h, v)
+  action grow
+    height = (height < 400 ? 400 : 600)
+  action toggleHand
+    handOpen = not handOpen
+  view
+    main navigationKey=`${top(nav).id}` navigationBack="back" width="100%" height="100%" testId="root"
+      for e in stack(nav) key=e.id
+        if e.name == "home"
+          column navigationKey=`${e.id}` position="absolute" inset=0 background-color="astryx.surface.surface" color="astryx.text.primary"
+            row testId="themes" gap=4 padding=8 flex-wrap="wrap"
+              for t in ["neutral", "stone", "matcha", "y2k", "gothic", "chocolate", "butter"] key=t
+                button press=setTheme(t) testId=`theme-${t}` aria-pressed=(theme == t)
+                  text t font-size=11
+            text `height=${height}` testId="h" font-size=11 padding-left=8
+            column padding=16 gap=8 align-items="flex-start"
+              button press=openSheet testId="open-sheet"
+                height="astryx.size.element-md" padding-left="astryx.space.s3" padding-right="astryx.space.s3" border-radius="astryx.radius.element" background-color="astryx.neutral" border-width=0
+                text "Open Sheet" font="astryx.type.label" font-family="astryx.family.body"
+              button press=toggleHand testId="open-hand"
+                text "Hand-built sheet" font="astryx.type.label" font-family="astryx.family.body"
+            if handOpen
+              column id="hsheet" position="absolute" left=0 right=0 bottom=0 height=height box-sizing="border-box" max-height="100%" min-height=0
+                background-color="astryx.surface.surface" border-radius="16px 16px 0px 0px" box-shadow="astryx.shadow.high"
+                transition="height -exact-spring(300, 30, 1)" heightrelease=released testId="hsheet" role="dialog" aria-label="Hand-built sheet"
+                view heightDragFor="hsheet" touch-action="none" height=24 align-items="center" justify-content="center" display="flex" aria-label="Resize sheet" testId="handle"
+                  view width=36 height=4 border-radius=2 background-color="astryx.border"
+                button press=grow testId="grow"
+                  text "Expand" font="astryx.type.label" font-family="astryx.family.body"
+        if e.name == "details"
+          column navigationKey=`${e.id}` navigationPresentation="modal" navigationDetent="medium large" position="absolute" inset=0 background-color="astryx.surface.surface" testId="sheet" aria-label="Sheet title"
+            header display="flex" align-items="center" justify-content="space-between" padding="8px 16px"
+              text "Sheet title" role="heading" aria-level=2 font="astryx.type.heading-4" font-family="astryx.family.body"
+              button id="back" press=back aria-label="Close" testId="sheet-close" background-color="transparent" border-width=0
+                image "symbol:close"
+            scroll testId="sheet-body" flex=1 min-height=0 padding=16 tabindex=0 aria-label="Sheet body"
+              text "Bottom sheets hold supporting content and actions over the page. This text is long enough to scroll inside the sheet at its medium height so the keyboard scroll path can be checked. " font="astryx.type.body" font-family="astryx.family.body"
+              for i in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] key=`${i}`
+                text `Row ${i}` padding=8 font="astryx.type.body" font-family="astryx.family.body"
+              button press=openMore testId="open-more"
+                text "Open another sheet" font="astryx.type.label" font-family="astryx.family.body"
+        if e.name == "more"
+          column navigationKey=`${e.id}` navigationPresentation="modal" navigationDetent="medium" position="absolute" inset=0 background-color="astryx.surface.surface" testId="sheet2" aria-label="Second sheet"
+            text "Second sheet" role="heading" aria-level=2 padding=16 font="astryx.type.heading-4" font-family="astryx.family.body"
+            button press=back testId="sheet2-close"
+              text "Back" font="astryx.type.label" font-family="astryx.family.body"

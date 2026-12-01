@@ -1,0 +1,75 @@
+// Astryx Table on Exact: native table semantics, a sortable column with aria-sort,
+// a sticky header, a resizable column (pointer and keyboard), and a 10,000-row windowed table.
+shape User
+  name: string
+  email: string
+  role: string
+  age: number
+
+component App
+  state theme = "neutral"
+  state dir = "ltr"
+  state sortDir = "none"
+  state nameWidth = 200
+  state users: User[] = [User(name="Alice Johnson", email="alice@example.com", role="Engineer", age=30), User(name="Bob Smith", email="bob@example.com", role="Designer", age=25), User(name="Charlie Brown", email="charlie@example.com", role="PM", age=35), User(name="Diana Prince", email="diana@example.com", role="Engineer", age=28), User(name="Eve Davis", email="eve@example.com", role="Designer", age=32)]
+  state ids = range(10000)
+  derive shown = (sortDir == "ascending" ? sortBy(users, u => u.age) : (sortDir == "descending" ? sortBy(users, u => 0 - u.age) : users))
+  action setTheme(t: string)
+    theme = t
+    setMode("theme", t)
+  action setDir(d: string)
+    dir = d
+  action sortAge
+    sortDir = (sortDir == "ascending" ? "descending" : "ascending")
+  action grow(dx: number, dy: number)
+    nameWidth = max(80, nameWidth + dx)
+  action resizeKey(e: string)
+    if e == "ArrowRight"
+      nameWidth = nameWidth + 10
+    if e == "ArrowLeft"
+      nameWidth = max(80, nameWidth - 10)
+  view
+    column testId="root" direction=dir width="100%" min-height="100%" background-color="astryx.surface.surface" color="astryx.text.primary"
+      row testId="themes" gap=4 padding=8 flex-wrap="wrap"
+        for t in ["neutral", "stone", "matcha", "y2k", "gothic", "chocolate", "butter"] key=t
+          button press=setTheme(t) testId=`theme-${t}` aria-pressed=(theme == t)
+            text t font-size=11
+      row gap=4 padding-left=8
+        button press=setDir("rtl") testId="dir-rtl"
+          text "rtl" font-size=11
+      text `${nameWidth}` testId="w" font-size=11 padding-left=8
+      // Table: Core/Table Default
+      column padding=16
+        scroll testId="port" max-height=400
+          table testId="table" aria-label="Users" width="100%" border-spacing=0
+            thead
+              tr
+                th scope="col" testId="h-name" position="sticky" top=0 left=0 z-index=2 width=nameWidth min-width=nameWidth text-align="left" padding-top="astryx.space.s2" padding-bottom="astryx.space.s2" padding-left="astryx.space.s3" padding-right="astryx.space.s3" background-color="astryx.surface.surface" border-bottom="1px solid" border-color="astryx.border"
+                  row align-items="center"
+                    text "Name" flex=1 font="astryx.type.label" font-weight="astryx.weight.semibold" font-family="astryx.family.body"
+                    view width=6 height=20 cursor="col-resize" touch-action="none" pan=grow key=resizeKey role="separator" aria-orientation="vertical" aria-valuenow=nameWidth aria-valuemin=80 aria-valuemax=600 aria-label="Resize Name" tabindex=0 testId="grip" background-color="astryx.border"
+                th scope="col" text-align="left" padding-top="astryx.space.s2" padding-bottom="astryx.space.s2" padding-left="astryx.space.s3" padding-right="astryx.space.s3" position="sticky" top=0 background-color="astryx.surface.surface" border-bottom="1px solid" border-color="astryx.border"
+                  text "Email" font="astryx.type.label" font-weight="astryx.weight.semibold" font-family="astryx.family.body"
+                th scope="col" text-align="left" padding-top="astryx.space.s2" padding-bottom="astryx.space.s2" padding-left="astryx.space.s3" padding-right="astryx.space.s3" position="sticky" top=0 background-color="astryx.surface.surface" border-bottom="1px solid" border-color="astryx.border"
+                  text "Role" font="astryx.type.label" font-weight="astryx.weight.semibold" font-family="astryx.family.body"
+                th scope="col" aria-sort=sortDir testId="h-age" width=80 text-align="left" padding-top="astryx.space.s2" padding-bottom="astryx.space.s2" padding-left="astryx.space.s3" padding-right="astryx.space.s3" position="sticky" top=0 background-color="astryx.surface.surface" border-bottom="1px solid" border-color="astryx.border"
+                  button press=sortAge testId="sort-age" background-color="transparent" border-width=0 padding=0
+                    text "Age" font="astryx.type.label" font-weight="astryx.weight.semibold" font-family="astryx.family.body"
+            tbody
+              for u in shown key=u.name
+                tr testId=`row-${u.name}`
+                  th scope="row" position="sticky" left=0 text-align="left" padding-top="astryx.space.s2" padding-bottom="astryx.space.s2" padding-left="astryx.space.s3" padding-right="astryx.space.s3" background-color="astryx.surface.surface" border-bottom="1px solid" border-color="astryx.border" font-weight=400
+                    text u.name font="astryx.type.body" font-family="astryx.family.body"
+                  td padding-top="astryx.space.s2" padding-bottom="astryx.space.s2" padding-left="astryx.space.s3" padding-right="astryx.space.s3" border-bottom="1px solid" border-color="astryx.border"
+                    text u.email font="astryx.type.body" font-family="astryx.family.body"
+                  td padding-top="astryx.space.s2" padding-bottom="astryx.space.s2" padding-left="astryx.space.s3" padding-right="astryx.space.s3" border-bottom="1px solid" border-color="astryx.border"
+                    text u.role font="astryx.type.body" font-family="astryx.family.body"
+                  td padding-top="astryx.space.s2" padding-bottom="astryx.space.s2" padding-left="astryx.space.s3" padding-right="astryx.space.s3" border-bottom="1px solid" border-color="astryx.border"
+                    text `${u.age}` font="astryx.type.body" font-family="astryx.family.body"
+      text (sortDir) testId="sort-state" font-size=11 padding-left=8
+      // Windowed table: 10,000 rows (the Table virtualization plugin's case)
+      list virtualized=true role="table" aria-label="Orders" height=300 estimated-item-height=32 testId="grid"
+        for i in ids key=i
+          row role="row" testId=`r-${i}` height=32
+            text `Order ${i}` role="cell" flex=1 font="astryx.type.body" font-family="astryx.family.body"
+            text `${i * 3}` role="cell" font="astryx.type.body" font-family="astryx.family.body"

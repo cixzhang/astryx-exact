@@ -1,0 +1,11 @@
+component App
+  view
+    column
+      Btn(label="Save", variant=none)
+component Btn
+  props
+    label: string
+    variant: option<string>
+  view
+    button
+      text label

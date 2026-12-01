@@ -1,0 +1,7 @@
+// A pinch on an ordinary element: a pinch handler as gesture libraries expose.
+component App
+  state s = 1
+  action zoom(scale: number)
+    s = scale
+  view
+    image "assets/photo.png" alt="Photo" pinch=zoom scale=s

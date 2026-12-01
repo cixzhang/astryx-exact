@@ -1,0 +1,3 @@
+test "explicit size wins, else the provider"
+  expect text "Save" == "Save:lg"
+  expect text "Cancel" == "Cancel:md"

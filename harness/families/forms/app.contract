@@ -1,0 +1,77 @@
+// Astryx forms on Exact: TextInput in Field (label, description, required, status),
+// CheckboxInput (checked, mixed, disabled with a reason), a search field, and submit validation.
+component App
+  state theme = "neutral"
+  state name = ""
+  state email = ""
+  state query = ""
+  state agree = false
+  state submitted = false
+  state statusText = ""
+  derive nameError = submitted and name.trim() == ""
+  action setTheme(t: string)
+    theme = t
+    setMode("theme", t)
+  action editName(v: string)
+    name = v
+    if submitted
+      statusText = (v.trim() == "" ? "Name is required" : "")
+  action editEmail(v: string)
+    email = v
+  action editQuery(v: string)
+    query = v
+  action toggleAgree(v: bool)
+    agree = v
+  action submit
+    submitted = true
+    statusText = (name.trim() == "" ? "Name is required" : "")
+    if name.trim() == ""
+      focus("name-input")
+  view
+    column testId="root" width="100%" min-height="100%" background-color="astryx.surface.surface" color="astryx.text.primary"
+      row testId="themes" gap=4 padding=8 flex-wrap="wrap"
+        for t in ["neutral", "stone", "matcha", "y2k", "gothic", "chocolate", "butter"] key=t
+          button press=setTheme(t) testId=`theme-${t}` aria-pressed=(theme == t)
+            text t font-size=11
+      // TextInput: Core/TextInput Default ("Name")
+      column testId="form" padding=16 gap=16
+        column testId="field-name" gap="astryx.space.s1"
+          row id="name-input-label" testId="name-label" gap=0
+            text "Name" font="astryx.type.label" font-weight="astryx.weight.semibold" font-family="astryx.family.body"
+            text " *" aria-hidden=true color="astryx.text.error" font="astryx.type.label" font-family="astryx.family.body"
+          input id="name-input" aria-labelledby="name-input-label" placeholder="Enter your name" value=name input=editName submit=submit aria-required=true aria-invalid=nameError
+            aria-describedby="name-desc name-status" testId="name-input"
+            height="astryx.size.element-md" box-sizing="border-box" padding-left="astryx.space.s3" padding-right="astryx.space.s3"
+            border-radius="astryx.radius.element" background-color="astryx.surface.surface" color="astryx.text.primary" border-width=1 border-style="solid" border-color="astryx.border"
+            font="astryx.type.body" font-family="astryx.family.body"
+          text "Your full name, as on your ID." id="name-desc" testId="name-desc" font="astryx.type.supporting" color="astryx.text.secondary" font-family="astryx.family.body"
+          row id="name-status" testId="name-status" role="status" aria-live="polite" gap="astryx.space.s1" align-items="center"
+            if statusText != ""
+              image "symbol:exclamationmark.circle" aria-hidden=true width=16 height=16 testId="name-status-glyph"
+              text statusText color="astryx.text.error" font="astryx.type.supporting" font-family="astryx.family.body"
+        column testId="field-email" gap="astryx.space.s1"
+          row id="email-input-label" gap=0
+            text "Email" font="astryx.type.label" font-weight="astryx.weight.semibold" font-family="astryx.family.body"
+          input id="email-input" aria-labelledby="email-input-label" type="email" value=email input=editEmail disabled=true aria-disabled=true aria-describedby="email-reason" testId="email-input"
+            height="astryx.size.element-md" box-sizing="border-box" padding-left="astryx.space.s3" padding-right="astryx.space.s3"
+            border-radius="astryx.radius.element" background-color="astryx.neutral" border-width=0 font="astryx.type.body" font-family="astryx.family.body"
+          text "Email is managed by your organization." id="email-reason" font="astryx.type.supporting" color="astryx.text.secondary" font-family="astryx.family.body"
+        column testId="field-search" gap="astryx.space.s1"
+          row id="search-input-label" gap=0
+            text "Search" font="astryx.type.label" font-weight="astryx.weight.semibold" font-family="astryx.family.body"
+          input id="search-input" aria-labelledby="search-input-label" type="search" value=query input=editQuery enterkeyhint="search" autocorrect="off" spellcheck=false testId="search-input"
+            height="astryx.size.element-md" box-sizing="border-box" padding-left="astryx.space.s3" padding-right="astryx.space.s3"
+            border-radius="astryx.radius.element" background-color="astryx.neutral" border-width=0 font="astryx.type.body" font-family="astryx.family.body"
+        // CheckboxInput: Core/CheckboxInput Default ("Accept terms and conditions")
+        row testId="field-agree" gap="astryx.space.s2" align-items="center" align-self="flex-start"
+          input id="agree" aria-labelledby="agree-label" type="checkbox" checked=agree change=toggleAgree testId="agree" width=24 height=24 margin=0 accent-color="astryx.accent"
+          row id="agree-label" testId="agree-label" gap=0 press=toggleAgree(not agree)
+            text "Accept terms and conditions" font="astryx.type.label" font-weight="astryx.weight.semibold" font-family="astryx.family.body"
+        row testId="field-mixed" gap="astryx.space.s2" align-items="center"
+          input id="all" aria-labelledby="all-label" type="checkbox" testId="mixed" width=24 height=24 margin=0 accent-color="astryx.accent"
+          row id="all-label" gap=0
+            text "Select all" font="astryx.type.label" font-family="astryx.family.body"
+        button press=submit testId="submit"
+          height="astryx.size.element-md" padding-left="astryx.space.s3" padding-right="astryx.space.s3" border-radius="astryx.radius.element"
+          background-color="astryx.accent" color="astryx.on-accent" border-width=0 align-self="flex-start"
+          text "Submit" font="astryx.type.label" font-family="astryx.family.body"

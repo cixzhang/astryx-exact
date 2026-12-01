@@ -1,0 +1,30 @@
+// Astryx Table yardstick: sticky header row, sticky first column,
+// and a drag-resizable column (pan on a grip updating a width state).
+component App
+  state nameWidth = 120
+  state rows = range(40)
+  state cols = range(8)
+  action grow(dx: number, dy: number)
+    nameWidth = max(80, nameWidth + dx)
+  view
+    column gap=8 padding=8
+      text `name column ${nameWidth}px` testId="w"
+      scroll height=300 width=320 testId="port"
+        table border-spacing=0
+          thead
+            tr
+              th scope="col" position="sticky" top=0 left=0 z-index=2 min-width=nameWidth max-width=nameWidth background-color="-exact-secondary-background" testId="h-name"
+                row align-items="center"
+                  text "Name" flex=1
+                  view width=8 height=20 background-color="-exact-separator" cursor="col-resize" touch-action="none" pan=grow role="separator" aria-orientation="vertical" aria-label="Resize Name" tabindex=0 testId="grip"
+              for c in cols key=c
+                th scope="col" position="sticky" top=0 z-index=1 min-width=90 background-color="-exact-secondary-background"
+                  text `Col ${c}`
+          tbody
+            for r in rows key=r
+              tr
+                th scope="row" position="sticky" left=0 z-index=1 min-width=nameWidth max-width=nameWidth background-color="-exact-background"
+                  text `Row ${r}`
+                for c in cols key=c
+                  td min-width=90
+                    text `${r}.${c}`

@@ -1,0 +1,20 @@
+{
+  "$schema": ".exact/checkout/scripts/app.schema.json",
+  "name": "explicit-wins",
+  "short_name": "explicit-wins",
+  "id": "com.example.ax-explicit-wins",
+  "start_url": "/",
+  "display": "standalone",
+  "app": {
+    "id": "com.example.ax-explicit-wins",
+    "name": "explicit-wins"
+  },
+  "host": {
+    "web": {}
+  },
+  "deploy": {
+    "store": {
+      "web": "0"
+    }
+  }
+}

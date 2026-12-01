@@ -1,0 +1,4 @@
+component App
+  view
+    column padding-inline-start=12 margin-inline-end=4 border-inline-start="1px solid red" inset-inline-start=0
+      text "x"

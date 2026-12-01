@@ -1,0 +1,7 @@
+component App
+  view
+    column
+      button anchor-name="--a"
+        text "A"
+      column popover="manual" position-anchor="--a" position-area="bottom"
+        text "B"

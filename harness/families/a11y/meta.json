@@ -1,0 +1,16 @@
+{
+  "family": "a11y",
+  "title": "Accessibility semantics (owned-field combobox / Typeahead, multi-select)",
+  "astryx_components": ["Typeahead", "BaseTypeahead", "MultiSelector"],
+  "workarounds": {
+    "AX-01": "The author writes aria-activedescendant from state; with no active option it is an empty string (browsers ignore an empty reference), because these attributes take a string, not an option.",
+    "AX-02": "Same: aria-controls is an empty string while the list is hidden.",
+    "AX-06": "The option row needs retainFocus=true (an Exact attribute) so pressing it keeps focus in the field.",
+    "AX-07": "The count is an authored live region per field, where Astryx uses one shared announcer."
+  },
+  "notes": {
+    "AX-04": "aria-autocomplete is still refused, so a textarea combobox (a composer with mentions) cannot be expressed per AST-075 FR3.",
+    "AX-08": "aria-multiselectable is still refused, so a multi-select listbox cannot say so.",
+    "changed": "New since Nov 9: aria-activedescendant is now carried, so the single-select combobox pattern works."
+  }
+}

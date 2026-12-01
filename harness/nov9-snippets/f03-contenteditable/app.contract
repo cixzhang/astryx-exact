@@ -1,0 +1,7 @@
+// A general rich-text surface: arbitrary inline nodes (a custom embed, a table cell
+// editor) need contenteditable or a document model; probe whether Contract has one.
+component App
+  view
+    column contenteditable=true role="textbox" aria-multiline=true testId="doc"
+      text "Hello "
+      text "world" font-weight="bold"

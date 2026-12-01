@@ -1,0 +1,79 @@
+// Astryx Lightbox on Exact: a modal viewer with pinch zoom, pan, swipe paging,
+// Previous/Next/Close buttons, keyboard paging and zoom, and an announced position.
+fn pick(xs: string[], i: number, d: string): string = match xs.at(i) { case some(v) => v, case none => d }
+
+component App
+  state theme = "neutral"
+  state page = 0
+  state x = 0
+  state y = 0
+  state scale = 1
+  state announce = ""
+  derive alts = ["Blue to green gradient", "Sunset gradient", "Teal to violet gradient"]
+  derive srcs = ["assets/photo1.png", "assets/photo2.png", "assets/photo3.png"]
+  action setTheme(t: string)
+    theme = t
+    setMode("theme", t)
+  action open(i: number)
+    page = i
+    scale = 1
+    x = 0
+    y = 0
+    showModal("viewer")
+  action go(d: number)
+    if scale == 1
+      let np = max(0, min(2, page + d))
+      page = np
+      announce = `${np + 1} of 3`
+  action zoomed(s: number, px: number, py: number)
+    scale = max(1, min(4, scale * s))
+  action released(nx: number, ny: number, ns: number, vx: number, vy: number, vs: number)
+    x = nx
+    y = ny
+    scale = ns
+  action geo(bw: number, bh: number, pw: number, ph: number)
+    x = x
+  action swipe(vx: number, vy: number)
+    if scale == 1
+      let np = (vx < -300 ? min(2, page + 1) : (vx > 300 ? max(0, page - 1) : page))
+      page = np
+      announce = `${np + 1} of 3`
+  action key(e: string)
+    if e == "ArrowRight"
+      go(1)
+    if e == "ArrowLeft"
+      go(-1)
+    if e == "+"
+      scale = min(4, scale * 1.5)
+    if e == "-"
+      scale = max(1, scale / 1.5)
+    if e == "0"
+      scale = 1
+  action reset
+    scale = (scale == 1 ? 2 : 1)
+    x = 0
+    y = 0
+  view
+    column testId="root" width="100%" min-height="100%" background-color="astryx.surface.surface" color="astryx.text.primary"
+      row testId="themes" gap=4 padding=8 flex-wrap="wrap"
+        for t in ["neutral", "stone", "matcha", "y2k", "gothic", "chocolate", "butter"] key=t
+          button press=setTheme(t) testId=`theme-${t}` aria-pressed=(theme == t)
+            text t font-size=11
+      text `page=${page} scale=${scale}` testId="out" font-size=11 padding-left=8
+      row padding=16 gap=8
+        for i in [0, 1, 2] key=`${i}`
+          button press=open(i) testId=`thumb-${i}` aria-label=`Open ${i + 1}` padding=0 border-width=0 border-radius="astryx.radius.element" overflow="hidden"
+            image pick(srcs, i, "") width=120 height=90 object-fit="cover" alt=""
+      dialog id="viewer" aria-label=pick(alts, page, "Media viewer") testId="viewer" key=key width="100%" height="100%" max-width="100%" max-height="100%" padding=0 border-width=0 background-color="rgba(0,0,0,0.92)"
+        column width="100%" height="100%" align-items="center" justify-content="center" position="relative"
+          column id="stage" width="100%" height="100%" overflow="hidden" position="relative" pan=swipe touch-action="none" testId="stage"
+            box id="viewer-transform" width="100%" height="100%" position="relative" translate=`${x}px ${y}px` scale=scale testId="viewer-transform"
+              image pick(srcs, page, "") id="photo" alt=pick(alts, page, "") position="absolute" left=0 top=0 width="100%" height="100%" object-fit="contain" testId="photo"
+              box transformDragFor="viewer-transform" transformgeometry=geo transformrelease=released touch-action="none" position="absolute" left=0 top=0 width="100%" height="100%" testId="handle" aria-hidden=true dblclick=reset
+          button press=go(-1) aria-label="Previous" testId="prev" position="absolute" left=16 top="50%" disabled=(page == 0)
+            image "symbol:chevron.left"
+          button press=go(1) aria-label="Next" testId="next" position="absolute" right=16 top="50%" disabled=(page == 2)
+            image "symbol:chevron.right"
+          button commandfor="viewer" command="close" aria-label="Close" testId="close" position="absolute" right=16 top=16 background-color="transparent" border-width=0 color="#ffffff" width=32 height=32
+            image "symbol:close"
+          text announce role="status" aria-live="polite" testId="announce" position="absolute" bottom=16 color="#ffffff"

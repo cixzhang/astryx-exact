@@ -1,0 +1,14 @@
+{
+  "family": "forms",
+  "title": "Forms and validation (Field, TextInput, CheckboxInput, FieldStatus)",
+  "astryx_components": ["Field", "TextInput", "CheckboxInput", "FieldStatus"],
+  "workarounds": {
+    "FO-12": "Contract has no label element; the checkbox's label text got an authored press handler that toggles it."
+  },
+  "notes": {
+    "FO-02": "There is no label element (fields are named with aria-labelledby), so pressing a text field's label does nothing unless the author adds a press handler.",
+    "FO-10": "aria-checked takes only a bool and there is no indeterminate attribute, so a mixed (\"select all\") checkbox cannot be expressed.",
+    "FO-14": "A disabled input is natively disabled and leaves the tab order; there is no focusable-disabled form, so the disabled reason cannot be reached by keyboard."
+  },
+  "compile_refusals": ["form (no form element: Enter is a field's submit)", "label (no label element)", "input required (use aria-required)", "input indeterminate", "aria-checked=\"mixed\""]
+}

@@ -1,0 +1,62 @@
+{
+ "family": "motion",
+ "surface": "web",
+ "rows": [
+  {
+   "id": "MO-01",
+   "rule": "spec:AST-090 FR3 · FR2",
+   "title": "Closing plays an exit: the panel stays while it leaves, then is gone",
+   "pass": true,
+   "detail": "panel present 60 ms into the close true (animating 1), gone after true"
+  },
+  {
+   "id": "MO-02",
+   "rule": "spec:AST-090 FR4",
+   "title": "A leaving panel takes no input",
+   "pass": true,
+   "detail": "presses=0 mode=full"
+  },
+  {
+   "id": "MO-03",
+   "rule": "spec:AST-090 FR10 · design:reduced-motion DR3",
+   "title": "Under reduced motion the panel closes at once",
+   "pass": true,
+   "detail": "panels 40 ms after close: 0; presses=0 mode=reduced"
+  },
+  {
+   "id": "MO-04",
+   "rule": "design:reduced-motion DR1",
+   "title": "Under reduced motion the entrance has no travel",
+   "pass": true,
+   "detail": "running animations on entry: 0"
+  },
+  {
+   "id": "MO-05",
+   "rule": "spec:AST-090 FR8",
+   "title": "Reopening during the exit resolves without a flash: one panel, no leftover copy",
+   "pass": false,
+   "detail": "panels right after reopen 2, settled 1"
+  },
+  {
+   "id": "MO-06",
+   "rule": "spec:AST-090 FR6",
+   "title": "Focus leaves with the close: focus is on the toggle right after a close begins",
+   "pass": true,
+   "detail": "focus toggle"
+  },
+  {
+   "id": "MO-07",
+   "rule": "design:motion (draft) · layout transitions",
+   "title": "Removing a row moves its siblings with a layout transition",
+   "pass": true,
+   "detail": "running animations after removal: 6"
+  },
+  {
+   "id": "MO-08",
+   "rule": "spec:AST-090 FR2 · theme motion tokens",
+   "title": "Each theme's motion durations reach the component (y2k and gothic differ from neutral)",
+   "pass": false,
+   "detail": "forma-motion-axis refuses a per-theme duration or easing: astryx.duration.exit, astryx.duration.fast, astryx.duration.medium, astryx.duration.slow stay at neutral's values"
+  }
+ ]
+}

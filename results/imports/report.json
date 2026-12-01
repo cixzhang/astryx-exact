@@ -1,0 +1,204 @@
+{
+ "counted": {
+  "neutral": {
+   "mapped": 280,
+   "reported": 17,
+   "source": 297
+  },
+  "stone": {
+   "mapped": 279,
+   "reported": 17,
+   "source": 296
+  },
+  "matcha": {
+   "mapped": 279,
+   "reported": 17,
+   "source": 296
+  },
+  "y2k": {
+   "mapped": 279,
+   "reported": 17,
+   "source": 296
+  },
+  "gothic": {
+   "mapped": 279,
+   "reported": 17,
+   "source": 296
+  },
+  "chocolate": {
+   "mapped": 279,
+   "reported": 17,
+   "source": 296
+  },
+  "butter": {
+   "mapped": 279,
+   "reported": 17,
+   "source": 296
+  }
+ },
+ "unmapped": {
+  "neutral": [
+   "--_astryx-motion-tempo: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-fast: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-fast-max: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-fast-min: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-medium: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-medium-max: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-medium-min: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-slow: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-slow-max: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-slow-min: a token Forma's Astryx mapping does not name",
+   "--duration-fast-max: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-fast-min: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-medium-max: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-medium-min: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-slow-max: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-slow-min: a duration's min or max tier: Forma has one value per duration token",
+   "--focus-outline-style: no Forma kind: a line style"
+  ],
+  "stone": [
+   "--_astryx-motion-tempo: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-fast: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-fast-max: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-fast-min: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-medium: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-medium-max: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-medium-min: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-slow: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-slow-max: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-slow-min: a token Forma's Astryx mapping does not name",
+   "--duration-fast-max: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-fast-min: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-medium-max: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-medium-min: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-slow-max: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-slow-min: a duration's min or max tier: Forma has one value per duration token",
+   "--focus-outline-style: no Forma kind: a line style"
+  ],
+  "matcha": [
+   "--_astryx-motion-tempo: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-fast: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-fast-max: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-fast-min: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-medium: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-medium-max: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-medium-min: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-slow: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-slow-max: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-slow-min: a token Forma's Astryx mapping does not name",
+   "--duration-fast-max: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-fast-min: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-medium-max: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-medium-min: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-slow-max: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-slow-min: a duration's min or max tier: Forma has one value per duration token",
+   "--focus-outline-style: no Forma kind: a line style"
+  ],
+  "y2k": [
+   "--_astryx-motion-tempo: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-fast: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-fast-max: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-fast-min: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-medium: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-medium-max: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-medium-min: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-slow: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-slow-max: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-slow-min: a token Forma's Astryx mapping does not name",
+   "--duration-fast-max: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-fast-min: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-medium-max: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-medium-min: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-slow-max: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-slow-min: a duration's min or max tier: Forma has one value per duration token",
+   "--focus-outline-style: no Forma kind: a line style"
+  ],
+  "gothic": [
+   "--_astryx-motion-tempo: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-fast: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-fast-max: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-fast-min: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-medium: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-medium-max: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-medium-min: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-slow: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-slow-max: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-slow-min: a token Forma's Astryx mapping does not name",
+   "--duration-fast-max: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-fast-min: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-medium-max: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-medium-min: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-slow-max: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-slow-min: a duration's min or max tier: Forma has one value per duration token",
+   "--focus-outline-style: no Forma kind: a line style"
+  ],
+  "chocolate": [
+   "--_astryx-motion-tempo: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-fast: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-fast-max: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-fast-min: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-medium: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-medium-max: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-medium-min: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-slow: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-slow-max: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-slow-min: a token Forma's Astryx mapping does not name",
+   "--duration-fast-max: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-fast-min: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-medium-max: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-medium-min: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-slow-max: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-slow-min: a duration's min or max tier: Forma has one value per duration token",
+   "--focus-outline-style: no Forma kind: a line style"
+  ],
+  "butter": [
+   "--_astryx-motion-tempo: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-fast: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-fast-max: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-fast-min: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-medium: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-medium-max: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-medium-min: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-slow: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-slow-max: a token Forma's Astryx mapping does not name",
+   "--_astryx-pre-tempo-duration-slow-min: a token Forma's Astryx mapping does not name",
+   "--duration-fast-max: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-fast-min: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-medium-max: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-medium-min: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-slow-max: a duration's min or max tier: Forma has one value per duration token",
+   "--duration-slow-min: a duration's min or max tier: Forma has one value per duration token",
+   "--focus-outline-style: no Forma kind: a line style"
+  ]
+ },
+ "missing_per_theme": {
+  "astryx.local.status-fill-accent": [
+   "stone",
+   "matcha",
+   "y2k",
+   "gothic",
+   "chocolate",
+   "butter"
+  ],
+  "motion-differs:astryx.duration.exit": [
+   "y2k=100ms",
+   "gothic=150ms"
+  ],
+  "motion-differs:astryx.duration.fast": [
+   "y2k=100ms",
+   "gothic=150ms"
+  ],
+  "motion-differs:astryx.duration.medium": [
+   "y2k=250ms",
+   "gothic=350ms"
+  ],
+  "motion-differs:astryx.duration.slow": [
+   "y2k=600ms",
+   "gothic=800ms"
+  ],
+  "role-overrides-dropped": [
+   "-exact-background",
+   "AccentColor"
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+{
+  "family": "richtext",
+  "title": "RichText and editors (Markdown editing, toolbar, mentions, custom nodes)",
+  "astryx_components": ["RichTextEditor", "RichTextEditorToolbar", "RichTextView"],
+  "workarounds": {},
+  "blocking": ["RI-06"],
+  "notes": {
+    "RI-01": "Strength: Exact edits Markdown as source, so unchanged content round-trips byte for byte.",
+    "RI-06": "Still blocked: no document model and no contenteditable, so custom nodes, embeds and editable tables cannot be written in Contract. The only route is a web-only native module hosting another editor."
+  }
+}

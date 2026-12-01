@@ -1,0 +1,20 @@
+{
+ "family": "lightbox",
+ "title": "Lightbox and gestures (zoom, pan, paging, keyboard)",
+ "astryx_components": [
+  "Lightbox"
+ ],
+ "workarounds": {
+  "LB-03": "Keyboard paging and the position announcement are authored (a key handler on the dialog and a live region).",
+  "LB-04": "Zoom keys are an authored key handler."
+ },
+ "unconfirmed": {
+  "LB-07": "Pinch through Exact's driver changed nothing today, in this app and in the Nov 9 snippet that pinched to 1.8 on Nov 9. It may be a driver or API change rather than missing support; not counted.",
+  "LB-08": "Passes only because nothing moved: with no pan reported, the page also cannot change. Not counted.",
+  "LB-09": "A quick horizontal drag reported no pan release through Exact's driver, so swipe paging did not run; not counted."
+ },
+ "notes": {
+  "touch-action": "Exact's driver explained a cancelled pan precisely (\"give the dragged node touch-action=none\"): a good diagnostic.",
+  "LB-06": "Double-click zoom worked when written on the photo, but with Exact's transform-drag handle laid over the photo (its pattern for pinch and pan) the double-click no longer reaches any handler, so the two cannot be combined as written."
+ }
+}

@@ -1,0 +1,18 @@
+{
+  "family": "reorder",
+  "title": "List reorder and drag and drop (List reorderable rows)",
+  "astryx_components": ["List (reorder)"],
+  "workarounds": {
+    "RO-04": "No built-in keyboard reorder on a reorderFor handle; the author wrote a key handler on the handle that moves the row on ArrowUp/ArrowDown.",
+    "RO-05": "The announcement is an authored live region.",
+    "RO-06": "Holds because the authored handler keeps the same keyed row."
+  },
+  "unconfirmed": {
+    "RO-01": "A plain browser mouse drag (CDP mouse events in real time, as Playwright sends them) did not start a reorder in our runs, while Exact's own driver's mouse drag did (RO-01d). Possibly a gap in our harness rather than in Exact; not counted.",
+    "RO-03": "Depends on the same browser-level drag as RO-01; not counted.",
+    "RO-07": "Depends on the same browser-level drag; Exact's driver's finger drag works (RO-07d). Not counted."
+  },
+  "notes": {
+    "RO-08": "Horizontal and grid lists refuse reorderdrop at compile time (lower-collection-reorder)."
+  }
+}

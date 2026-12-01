@@ -1,0 +1,202 @@
+{
+ "family": "overlays",
+ "surface": "web",
+ "rows": [
+  {
+   "id": "LY-01",
+   "rule": "family:overlay-dismissal FR2",
+   "title": "Escape with a menu open inside a dialog closes only the menu; a second Escape closes the dialog",
+   "pass": true,
+   "detail": "open true,true → Esc false,true → Esc false,false"
+  },
+  {
+   "id": "LY-02",
+   "rule": "family:overlay-dismissal FR11",
+   "title": "An outside press inside the dialog closes the menu; the dialog stays open",
+   "pass": true,
+   "detail": "menu,dialog = false,true"
+  },
+  {
+   "id": "LY-03",
+   "rule": "family:overlay-dismissal FR11",
+   "title": "A backdrop press with a menu open closes only the menu; the next backdrop press closes the dialog",
+   "pass": false,
+   "detail": "1st false,false, 2nd false,false"
+  },
+  {
+   "id": "LY-04",
+   "rule": "family:overlay-dismissal FR10",
+   "title": "A press that starts inside the dialog and is released on the backdrop does not dismiss it",
+   "pass": true,
+   "detail": "dialog open after drag-out: true"
+  },
+  {
+   "id": "LY-05",
+   "rule": "family:overlay-dismissal FR10",
+   "title": "A press that starts on the backdrop and ends inside the dialog does not dismiss it",
+   "pass": true,
+   "detail": "dialog open after drag-in: true"
+  },
+  {
+   "id": "LY-06",
+   "rule": "component:Dialog AR1",
+   "title": "Opening the dialog moves focus into visible modal content",
+   "pass": true,
+   "detail": "focused: dialog-close"
+  },
+  {
+   "id": "LY-07",
+   "rule": "component:Dialog (native modal containment)",
+   "title": "Tab and Shift+Tab never reach page content behind the open modal",
+   "pass": true,
+   "detail": "visited dialog-menu-trigger, open-nested, dialog-cancel, dialog-confirm, BODY, dialog-close"
+  },
+  {
+   "id": "LY-08",
+   "rule": "component:Dialog AR2 · family:overlay-dismissal FR9",
+   "title": "Closing with Escape returns focus to the opener",
+   "pass": true,
+   "detail": "focus after close: open-dialog"
+  },
+  {
+   "id": "LY-09",
+   "rule": "component:Dialog AR2",
+   "title": "Closing with a button inside returns focus to the opener",
+   "pass": true,
+   "detail": "focus after Cancel: open-dialog"
+  },
+  {
+   "id": "LY-10",
+   "rule": "component:Dialog AR2 (opener gone)",
+   "title": "When the opener is gone, closing moves focus to a next candidate, never the page body",
+   "pass": false,
+   "detail": "focus after close: BODY"
+  },
+  {
+   "id": "LY-11",
+   "rule": "component:Popover AR4",
+   "title": "Escape closes a popover and returns focus to its trigger",
+   "pass": true,
+   "detail": "opened true, closed true, focus popover-trigger"
+  },
+  {
+   "id": "LY-12",
+   "rule": "component:Dialog (modal inertness)",
+   "title": "While the modal is open, the page behind is hidden from the accessibility tree",
+   "pass": true,
+   "detail": "\"Actions\" exposed before true, during false"
+  },
+  {
+   "id": "LY-13",
+   "rule": "component:BottomSheet AR3 · Dialog (stacked modals)",
+   "title": "A dialog from a dialog: closing the top one keeps the page inert and returns focus to its opener; closing the last frees the page",
+   "pass": true,
+   "detail": "nested true, lower dialog hidden true, focus→open-nested, page inert true, lower back true, page free true"
+  },
+  {
+   "id": "LY-14",
+   "rule": "component:Popover AR1",
+   "title": "The trigger exposes its expanded state and a popup type",
+   "pass": true,
+   "detail": "closed expanded=false, open expanded=true, hasPopup=menu"
+  },
+  {
+   "id": "LY-15",
+   "rule": "component:Popover AR6",
+   "title": "The trigger references its popup (aria-controls) only while it is open",
+   "pass": true,
+   "detail": "closed=, open=info-popover, closed again="
+  },
+  {
+   "id": "LY-16",
+   "rule": "architecture:layer-runtime INV7a · family:overlay-dismissal FR2",
+   "title": "With a menu open, one press on another trigger closes the menu and opens the popover",
+   "pass": true,
+   "detail": "menu,popover = false,true"
+  },
+  {
+   "id": "LY-17",
+   "rule": "architecture:layer-runtime INV7a",
+   "title": "The release of the press that opened a menu does not dismiss it",
+   "pass": true,
+   "detail": "menu open after release: true"
+  },
+  {
+   "id": "LY-18",
+   "rule": "architecture:interaction-modality (touch)",
+   "title": "A tap opens the menu and a tap on an item runs it and closes the menu",
+   "pass": true,
+   "detail": "open true, closed true, ran edit"
+  },
+  {
+   "id": "LY-19",
+   "rule": "component:DropdownMenuItem AR3 · APG menu",
+   "title": "Keyboard: Enter on the trigger opens the menu with focus on the first item; ArrowDown moves to the next item",
+   "pass": true,
+   "detail": "after Enter: menu-edit; after ArrowDown: menu-duplicate"
+  },
+  {
+   "id": "LY-20",
+   "rule": "component:Tooltip AR5 · AR2",
+   "title": "Tooltip shows on hover, has role=tooltip and is the trigger's description; Escape dismisses it",
+   "pass": false,
+   "detail": "shown true, role tooltip, Escape hides false, describedby \"tip\""
+  },
+  {
+   "id": "LY-21",
+   "rule": "component:Tooltip AR3 · AR5",
+   "title": "Keyboard focus shows the tooltip and moving focus away hides it",
+   "pass": true,
+   "detail": "focus shows true, blur hides true"
+  },
+  {
+   "id": "LY-22",
+   "rule": "component:Toast AR1",
+   "title": "A toast is announced once, through one live region",
+   "pass": true,
+   "detail": "live regions holding the message: 1"
+  },
+  {
+   "id": "LY-23",
+   "rule": "component:Toast AR2",
+   "title": "The toast's dismiss control is reachable by keyboard",
+   "pass": true,
+   "detail": "reached by Tab"
+  },
+  {
+   "id": "LY-24",
+   "rule": "component:Toast AR3",
+   "title": "Auto-hide pauses while the pointer is over the toast",
+   "pass": true,
+   "detail": "visible after 5 s of hover: true"
+  },
+  {
+   "id": "LY-25",
+   "rule": "spec:AST-059 FR1",
+   "title": "A popover near the right edge keeps the 16 px viewport gutter",
+   "pass": false,
+   "detail": "popover x 800.0–1016.0 in a 1024 px viewport"
+  },
+  {
+   "id": "LY-26",
+   "rule": "spec:AST-059 FR1 · FR3",
+   "title": "A popover near the bottom edge flips or caps so it stays inside the viewport and its gutter",
+   "pass": true,
+   "detail": "trigger bottom 764; popover y 544–740 in 768 px"
+  },
+  {
+   "id": "LY-27",
+   "rule": "spec:AST-059 FR5",
+   "title": "When the anchor scrolls out of view, the popover does not slide; it keeps its place beside the anchor and its size",
+   "pass": true,
+   "detail": "open after scroll true; offset to anchor 36 → 36, height 253 → 253"
+  },
+  {
+   "id": "LY-28",
+   "rule": "architecture:layer-runtime INV5",
+   "title": "Right to left: a start-aligned menu aligns to the trigger's right edge",
+   "pass": true,
+   "detail": "direction rtl; trigger right 1008, menu right 1008, menu left 832"
+  }
+ ]
+}

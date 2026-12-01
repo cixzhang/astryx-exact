@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Method · Astryx × Exact</title><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--card:light-dark(#f5f5f5,#1f1f1f);--muted:light-dark(#ececec,#2a2a2a);
+--fg:light-dark(#111111,#ededed);--fg2:light-dark(#474747,#b5b5b5);--line:light-dark(#dcdcdc,#333333);--accent:light-dark(#1b1b1b,#f1f1f1);
+--link:light-dark(#0b57d0,#8ab4f8);--ok:light-dark(#1d7a32,#5fd38a);--warn:light-dark(#8a5a00,#f0b45a);--bad:light-dark(#b3261e,#ff8a80);--na:light-dark(#5f6368,#9aa0a6)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--link)}main{max-width:1080px;margin:0 auto;padding:24px 16px 64px}
+nav.top{display:flex;gap:14px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);font-size:14px;max-width:1080px;margin:0 auto}
+nav.top strong{margin-right:auto}h1{font-size:26px;line-height:1.25;margin:8px 0 6px}h2{font-size:19px;margin:32px 0 10px}h3{font-size:16px;margin:20px 0 8px}
+.lead{font-size:17px;color:var(--fg2);margin:0 0 16px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.muted{color:var(--fg2);font-size:13px}code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--fg2);font-weight:600}.pill{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:0 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.na{color:var(--na)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+figure{margin:0}figure img{max-width:100%;border:1px solid var(--line);border-radius:6px;background:repeating-conic-gradient(var(--muted) 0 25%,transparent 0 50%) 0 0/12px 12px}
+figcaption{font-size:12px;color:var(--fg2)}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
+.cell{font-variant-numeric:tabular-nums}details{margin:8px 0}summary{cursor:pointer}
+@media (max-width:640px){.trio{grid-template-columns:1fr}}
+</style></head><body>
+<nav class="top" aria-label="Site"><strong>Astryx × Exact</strong><a href="index.html">Report</a><a href="coverage.html">Coverage</a>
+<a href="audit.html">Audit scores</a><a href="method.html">Method</a><a href="https://github.com/cixzhang/astryx-exact">Repository</a></nav>
+<main><h1>Method</h1>
+<h2>Sources and versions</h2><ul>
+<li>Exact: <a href="https://github.com/expo/exact/tree/a1dd8ef562d4733accd522a4c43d5990093620a7">expo/exact <code>a1dd8ef</code></a> (Dec 1, 2026), MIT. Rust 1.99.1, the pinned web nightly, Bun 1.4.2. Feedback reporting was off (<code>EXACT_FEEDBACK=0</code>): nothing was sent to Expo.</li>
+<li>Astryx: <a href="https://github.com/meta/astryx/tree/d40cac5fb527469bb048a7a8092a0e7d36df7ac4">meta/astryx <code>d40cac5</code></a>, MIT. Storybook built from that commit (core 0.7.18 source) is the visual reference. Specs are the records marked <code>authority: current</code> under <code>docs/specs</code>, <code>docs/families</code>, <code>docs/architecture</code> and <code>docs/design</code>; draft records are shown for information only.</li>
+<li>Themes: the seven published themes, <code>@astryxdesign/theme-neutral, -stone, -matcha, -y2k, -gothic, -chocolate, -butter</code> at 0.7.17, resolved by Exact's own <code>scripts/astryx-tokens.mjs</code> and mapped by its <code>contract forma import astryx</code>, then folded onto one app axis so every family can switch between them.</li></ul>
+<h2>Per family</h2><ol>
+<li><strong>Build</strong> the family's Astryx components in Contract, mirroring the Storybook story's content and Astryx's computed styles, with the theme's tokens.</li>
+<li><strong>Behavior</strong>: one Playwright check per spec rule against Exact's web build in Chromium (headless, 1024×768 or 390×844). Gestures that a real-time browser drag did not trigger were also run through Exact's own driver (<code>bun exact.mjs agent web</code>) and are marked as such; results that may be harness gaps are listed as unconfirmed and not counted.</li>
+<li><strong>Visuals</strong>: the same part, state and story rendered by Exact and by Astryx's Storybook at the same size and scale, in all 7 themes × light/dark, cropped to the part, with a pixel-difference overlay (a pixel differs when a channel moves by more than 24 of 255).</li>
+<li><strong>Theming</strong>: token values compared exactly; theme parts beyond tokens checked by inspection.</li>
+<li><strong>Audit</strong>: Astryx's rubric, adapted as described in <a href="audit.html">Audit scores</a>.</li></ol>
+<h2 id="fonts">Why pixel differences are high everywhere</h2><p>Astryx's font stack starts <code>Figtree, -apple-system, …, Arial, sans-serif</code>. Exact rewrites <code>-apple-system</code> to <code>system-ui</code>, which on the Linux test machine resolves to a different typeface than the <code>Arial</code> fallback Astryx's page reaches. Every text run is therefore wider in the Exact render, and boxes that hug text shift. On macOS and iOS both stacks resolve to the system font. Apart from fonts, Exact draws some platform defaults Astryx overrides (for example a menu's minimum width), which shows in the overlays.</p>
+<h2>Limits</h2><ul><li>One author, one day, one browser engine for the counted checks; native hosts through CI.</li>
+<li>Gestures through Exact's driver did not report pinch or swipe in our runs; listed as unconfirmed.</li>
+<li>Screen-reader behavior was checked through Chromium's accessibility tree, not with VoiceOver or TalkBack.</li></ul>
+<h2>Reproduce</h2><p>Clone this repository beside <code>expo/exact</code> and <code>meta/astryx</code>, then follow <a href="https://github.com/cixzhang/astryx-exact/blob/main/harness/README.md">harness/README.md</a>.</p></main></body></html>

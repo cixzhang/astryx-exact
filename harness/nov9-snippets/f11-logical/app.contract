@@ -1,0 +1,6 @@
+// Astryx styles use logical properties (padding-inline-start, margin-inline-end,
+// inset-inline-start) so one stylesheet serves LTR and RTL.
+component App
+  view
+    column padding-inline-start=16 margin-inline-end=8 border-inline-start="2px solid red"
+      text "Logical"

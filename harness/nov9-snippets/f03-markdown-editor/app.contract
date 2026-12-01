@@ -1,0 +1,30 @@
+// Astryx RichText yardstick (Lexical, lossless Markdown, mentions, code blocks):
+// Exact's Markdown editor with a toolbar, active-format state and mention atoms.
+atom mention prefix="@"
+
+component App
+  state body = "# Notes\n\nHello @ada, see **this**."
+  state bold = false
+  state heading = false
+  action edit(v: string)
+    body = v
+  action selected(s: MarkdownSelection)
+    bold = ` ${s.formats} `.includes(" bold ")
+    heading = ` ${s.formats} `.includes(" heading2 ")
+  action embolden
+    format("editor", "bold")
+  action h2
+    format("editor", "heading", "2")
+  action code
+    format("editor", "codeblock")
+  view
+    column gap=8 padding=16
+      row role="toolbar" aria-label="Formatting" gap=4
+        button press=embolden retainFocus=true aria-pressed=bold testId="bold"
+          text "B"
+        button press=h2 retainFocus=true aria-pressed=heading testId="h2"
+          text "H2"
+        button press=code retainFocus=true testId="code"
+          text "Code"
+      textarea id="editor" value=body input=edit select=selected markup="markdown" atoms="mention" aria-label="Note" min-height=160 testId="editor"
+      text body markup="markdown" testId="reader"

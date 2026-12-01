@@ -1,0 +1,21 @@
+// Astryx createReorderable yardstick: drag handle + keyboard reorder of a list.
+fn without(xs: string[], key: string): string[] = xs.filter(x => x != key)
+fn insertBefore(xs: string[], key: string, b: string): string[] = xs.slice(0, xs.indexOf(b)).concat([key]).concat(xs.slice(xs.indexOf(b)))
+
+component App
+  state items = ["Alpha", "Beta", "Gamma", "Delta"]
+  action drop(key: string, before: option<string>)
+    match before
+      case some(b)
+        items = insertBefore(without(items, key), key, b)
+      case none
+        items = without(items, key).concat([key])
+  view
+   column
+    text items.join(",") testId="order"
+    list id="tasks" virtualized=true reorderdrop=drop height=300 testId="list"
+      for it in items key=it
+        row gap=8 align-items="center"
+          text it flex=1
+          view reorderFor="tasks" touch-action="none" tabindex=0 aria-label=`Reorder ${it}` testId=`grip-${it}`
+            image "symbol:reorder"

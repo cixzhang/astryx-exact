@@ -1,0 +1,17 @@
+{
+  "family": "overlays",
+  "title": "Overlays and layers (Dialog, nested Dialog, DropdownMenu, Popover, Tooltip, Toast)",
+  "astryx_components": ["Dialog", "DropdownMenu", "Popover", "Tooltip", "Toast"],
+  "workarounds": {
+    "LY-14": "Passes only because the author wrote aria-haspopup on each trigger; Exact does not add a popup type for popovertarget.",
+    "LY-15": "Passes only with authored state: the popover's toggle event sets a flag that writes aria-controls while open.",
+    "LY-24": "Passes only with authored state: the toast's hover event gates the auto-hide task.",
+    "LY-28": "Passes only because the author writes direction from state; on the web Exact takes direction from a right-to-left string table, not from the browser locale."
+  },
+  "notes": {
+    "LY-03": "Native light dismiss closes the popover and the dialog on the same backdrop press. No route found in Contract to let the topmost layer consume the press.",
+    "LY-10": "Tried a close handler that focuses another control; focus still ends on the page body.",
+    "LY-20": "Escape reaches a key handler only on the focused node, so a tooltip shown by hover cannot be dismissed with Escape. Focus-shown tooltips can.",
+    "LY-25": "position-area flips at the edge but keeps no viewport gutter; Contract has no way to declare one."
+  }
+}

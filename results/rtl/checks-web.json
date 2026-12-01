@@ -1,0 +1,62 @@
+{
+ "family": "rtl",
+ "surface": "web",
+ "rows": [
+  {
+   "id": "RT-01",
+   "rule": "design:bidirectionality DR1 · DR3",
+   "title": "Under an Arabic strings table the page turns right to left: Back sits at the right (inline start)",
+   "pass": true,
+   "detail": "direction rtl; Back x 976, Next x 849"
+  },
+  {
+   "id": "RT-02",
+   "rule": "architecture:internationalization INV4",
+   "title": "Changing the language at runtime is live (no reload)",
+   "pass": true,
+   "detail": "\"Settings\" → \"Einstellungen\", same page true"
+  },
+  {
+   "id": "RT-03",
+   "rule": "design:bidirectionality DR4",
+   "title": "A directional icon (Back) mirrors in right to left",
+   "pass": true,
+   "detail": "share of pixels differing between the RTL glyph and the mirrored LTR glyph: 0.0%"
+  },
+  {
+   "id": "RT-04",
+   "rule": "design:bidirectionality DR2 · DR5",
+   "title": "A left-to-right code chip stays left to right inside right-to-left text",
+   "pass": true,
+   "detail": "chip direction ltr"
+  },
+  {
+   "id": "RT-05",
+   "rule": "architecture:internationalization INV8",
+   "title": "Numbers and dates follow the shown language (German: 1.234,5)",
+   "pass": true,
+   "detail": "en 1,234.5 / Sep 21, 2026; de 1.234,5 / 21.09.2026"
+  },
+  {
+   "id": "RT-06",
+   "rule": "architecture:internationalization INV8 (Arabic)",
+   "title": "Under Arabic, numbers use the Arabic locale's format",
+   "pass": true,
+   "detail": "shown \"1,234.5\", Intl ar \"1,234.5\""
+  },
+  {
+   "id": "RT-07",
+   "rule": "design:bidirectionality DR1 (logical properties)",
+   "title": "One-sided spacing can be written once, in logical terms (padding-inline-start)",
+   "pass": false,
+   "detail": "refused: \"CSS's logical padding-inline-start is not admitted: write padding-left in a left-to-right flow\""
+  },
+  {
+   "id": "RT-08",
+   "rule": "design:bidirectionality DR3",
+   "title": "The trailing action (Next), placed with the only margin Contract admits (margin-left=auto), sits at the inline end in both directions",
+   "pass": false,
+   "detail": "ltr Next at x 952–1008; rtl at 849–905"
+  }
+ ]
+}

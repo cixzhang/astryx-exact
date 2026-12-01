@@ -1,0 +1,55 @@
+{
+ "family": "templates",
+ "surface": "web",
+ "rows": [
+  {
+   "id": "TE-01",
+   "rule": "architecture:component-size-cascade INV4 · INV7",
+   "title": "A group provides its size to the buttons placed in its slot (ButtonGroup → Button)",
+   "pass": false,
+   "detail": "text of \"sz\" is \"md\", expected \"sm\" — slot content keeps its caller's providers"
+  },
+  {
+   "id": "TE-02",
+   "rule": "architecture:component-size-cascade INV3 · INV4",
+   "title": "An explicit size prop wins over the provider; without it the provider applies",
+   "pass": true,
+   "detail": "with the prop declared option<string> and resolved by match (props have no defaults)"
+  },
+  {
+   "id": "TE-03",
+   "rule": "architecture:component-size-cascade INV5 · architecture:public-component-api INV4",
+   "title": "A component declares a local default for an optional prop",
+   "pass": false,
+   "detail": "refused: \"a prop has no default: pass it at every use, or declare option<…> and match\""
+  },
+  {
+   "id": "TE-04",
+   "rule": "architecture:icon-resolution-and-component-slots INV2",
+   "title": "A component declares more than one named slot (start content, end content)",
+   "pass": false,
+   "detail": "refused: one unnamed slot per component (syntax-duplicate-declaration)"
+  },
+  {
+   "id": "TE-05",
+   "rule": "architecture:public-component-api INV5",
+   "title": "A component accepts the caller's DOM props (test id, aria-describedby) and forwards them",
+   "pass": false,
+   "detail": "refused: type-unknown-prop — every forwarded attribute must be declared as a prop"
+  },
+  {
+   "id": "TE-06",
+   "rule": "family:layout-primitives FR2",
+   "title": "Layout spacing follows writing direction (logical inline start/end)",
+   "pass": false,
+   "detail": "refused: logical properties are not admitted"
+  },
+  {
+   "id": "TE-07",
+   "rule": "architecture:template-authoring (draft) · composition",
+   "title": "A page composes header, sections and rows from components with an action prop and a slot",
+   "pass": true,
+   "detail": "compiles: props, an action prop and one slot"
+  }
+ ]
+}

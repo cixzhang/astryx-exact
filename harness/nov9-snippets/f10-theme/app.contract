@@ -1,0 +1,57 @@
+// Astryx theming yardstick: tokens (CSS custom properties in Astryx), light/dark,
+// runtime theme switch, two brands from one component set, density axis.
+component App
+  action dark
+    setScheme("dark")
+  action light
+    setScheme("light")
+  action partner
+    setMode("brand", "partner")
+  action astryx
+    setMode("brand", "astryx")
+  action compact
+    setMode("density", "compact")
+  view
+    column padding=16 gap=12 accent-color="brand.accent"
+      row gap=8 flex-wrap="wrap"
+        button press=light testId="light"
+          text "Light"
+        button press=dark testId="dark"
+          text "Dark"
+        button press=astryx testId="astryx"
+          text "Astryx"
+        button press=partner testId="partner"
+          text "Partner"
+        button press=compact testId="compact"
+          text "Compact"
+        button buttonStyle="filled" testId="cta"
+          text "Accent"
+      Card(title="Follows the app")
+      column -exact-mode="brand=partner" gap=8
+        Card(title="Pinned partner")
+
+component Card
+  props
+    title: string
+  view
+    column background-color="surface.card" padding="space.card" border-radius="radius.card" gap=4 testId=`card-${title}`
+      text title font="-exact-headline"
+      text "Muted line" color="text.muted"
+
+// app.tamber
+tamber brand
+
+axes
+  brand = astryx | partner
+  density = comfortable | compact
+
+theme
+  brand.accent = light-dark(#0064e0, #4c9aff)
+    when brand=partner: light-dark(#7b2cbf, #c77dff)
+  surface.card = light-dark(#f5f6f8, #1c1e21)
+    when brand=partner: light-dark(#fff4e6, #2b1d0e)
+  text.muted = light-dark(#606770, #b0b3b8)  pair=surface.card
+  radius.card: length = 12px
+    when brand=partner: 2px
+  space.card: length = 16px
+    when density=compact: 8px

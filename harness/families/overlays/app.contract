@@ -1,0 +1,188 @@
+// Astryx layers on Exact: Dialog, nested Dialog, DropdownMenu, Popover, Tooltip, Toast.
+// Each part follows the Astryx Storybook story it is compared with. Colours, radii, spacing
+// and type are the Astryx theme's own tokens (app.forma: the seven published themes).
+component App
+  state theme = "neutral"
+  state lastAction = "none"
+  state toast = ""
+  state openerGone = false
+  state tipOpen = false
+  state popOpen = false
+  state toastHover = false
+  state dir = "ltr"
+  action setDir(d: string)
+    dir = d
+  action popToggled(e: ToggleEvent)
+    popOpen = e.newState == "open"
+  action toastHovered(h: bool)
+    toastHover = h
+  action tipKey(e: string)
+    if e == "Escape"
+      tipOpen = false
+      hidePopover("tip")
+  action setTheme(t: string)
+    theme = t
+    setMode("theme", t)
+  action pick(what: string)
+    lastAction = what
+  action goneClosed
+    focus("open-dialog")
+  action openGoneDialog
+    openerGone = true
+    showModal("gone-dialog")
+  action showToast
+    toast = "This is an info toast"
+  action hideToast
+    toast = ""
+  action tipHover(hovered: bool)
+    if hovered
+      tipOpen = true
+      showPopover("tip", source="tip-trigger")
+    else
+      tipOpen = false
+      hidePopover("tip")
+  action tipShow
+    tipOpen = true
+    showPopover("tip", source="tip-trigger")
+  action tipHide
+    tipOpen = false
+    hidePopover("tip")
+  task dismissToast when toast != "" and not toastHover key=toast
+    after(4000, hideToast)
+  view
+    column testId="root" direction=dir width="100%" min-height="100%" background-color="astryx.surface.surface" color="astryx.text.primary"
+      row testId="themes" gap=4 padding=8 flex-wrap="wrap"
+        for t in ["neutral", "stone", "matcha", "y2k", "gothic", "chocolate", "butter"] key=t
+          button press=setTheme(t) testId=`theme-${t}` aria-pressed=(theme == t) font-size=11
+            text t font="astryx.type.body" font-family="astryx.family.body"
+      row gap=4 padding-left=8
+        button press=setDir("ltr") testId="dir-ltr" font-size=11
+          text "ltr"
+        button press=setDir("rtl") testId="dir-rtl" font-size=11
+          text "rtl"
+      text lastAction testId="last-action" font-size=11 padding-left=8 font="astryx.type.body" font-family="astryx.family.body"
+      // Dialog: Core/Dialog Default
+      column testId="stage-dialog" padding=16 gap=8 align-items="flex-start"
+        button commandfor="main-dialog" command="show-modal" testId="open-dialog"
+          height="astryx.size.element-md" padding-left="astryx.space.s3" padding-right="astryx.space.s3" border-radius="astryx.radius.element"
+          background-color="astryx.neutral" color="astryx.text.primary" border-width=0
+          text "Open Modal" font="astryx.type.label" font-family="astryx.family.body"
+        dialog id="main-dialog" aria-labelledby="main-dialog-title" closedby="any" testId="main-dialog"
+          width=400 box-sizing="border-box" padding=0 border-radius="astryx.radius.container" background-color="astryx.surface.surface"
+          color="astryx.text.primary" box-shadow="astryx.shadow.high" border-width=0
+          row padding-left="astryx.space.s4" padding-right="astryx.space.s4" padding-top="astryx.space.s4" gap="astryx.space.s3" align-items="center"
+            text "Modal Title" id="main-dialog-title" role="heading" aria-level=2 font="astryx.type.heading-3" flex=1 font-family="astryx.family.body"
+            button commandfor="main-dialog" command="close" aria-label="Close" testId="dialog-close"
+              width="astryx.size.element-sm" height="astryx.size.element-sm" border-radius="astryx.radius.element" background-color="transparent" border-width=0
+              image "symbol:close"
+          column padding-left="astryx.space.s4" padding-right="astryx.space.s4" padding-top="astryx.space.s3" gap="astryx.space.s3"
+            text "This is a modal using the native <dialog> element with Layout for structured content. Click outside or press Escape to close." font="astryx.type.body" font-family="astryx.family.body"
+            row gap="astryx.space.s2"
+              button popovertarget="dialog-menu" aria-haspopup="menu" testId="dialog-menu-trigger" aria-label="More actions"
+                height="astryx.size.element-md" padding-left="astryx.space.s3" padding-right="astryx.space.s3" border-radius="astryx.radius.element" background-color="astryx.neutral" border-width=0
+                text "More" font="astryx.type.body" font-family="astryx.family.body"
+              column id="dialog-menu" popover="auto" role="menu" aria-label="More actions" testId="dialog-menu" position-area="bottom span-right"
+                padding="astryx.space.s1" border-radius="astryx.radius.container" background-color="astryx.surface.popover" box-shadow="astryx.shadow.med" border-width=0 gap=2
+                button press=pick("duplicate") popovertarget="dialog-menu" popovertargetaction="hide" role="menuitem" testId="dialog-menu-duplicate" height=32 padding-left=8 padding-right=8 border-radius=8 border-width=0 background-color="transparent" justify-content="flex-start" text-align="left"
+                  text "Duplicate" font="astryx.type.body" font-family="astryx.family.body"
+                button press=pick("archive") popovertarget="dialog-menu" popovertargetaction="hide" role="menuitem" testId="dialog-menu-archive" height=32 padding-left=8 padding-right=8 border-radius=8 border-width=0 background-color="transparent" justify-content="flex-start" text-align="left"
+                  text "Archive" font="astryx.type.body" font-family="astryx.family.body"
+              button commandfor="nested-dialog" command="show-modal" testId="open-nested"
+                height="astryx.size.element-md" padding-left="astryx.space.s3" padding-right="astryx.space.s3" border-radius="astryx.radius.element" background-color="astryx.neutral" border-width=0
+                text "Open nested" font="astryx.type.body" font-family="astryx.family.body"
+          row padding="astryx.space.s4" gap="astryx.space.s2" justify-content="flex-end"
+            button commandfor="main-dialog" command="close" testId="dialog-cancel"
+              height="astryx.size.element-md" padding-left="astryx.space.s3" padding-right="astryx.space.s3" border-radius="astryx.radius.element"
+              background-color="astryx.neutral" color="astryx.text.primary" border-width=0
+              text "Cancel" font="astryx.type.label" font-family="astryx.family.body"
+            button press=pick("confirm") commandfor="main-dialog" command="close" testId="dialog-confirm"
+              height="astryx.size.element-md" padding-left="astryx.space.s3" padding-right="astryx.space.s3" border-radius="astryx.radius.element"
+              background-color="astryx.accent" color="astryx.on-accent" border-width=0
+              text "Confirm" font="astryx.type.label" font-family="astryx.family.body"
+        dialog id="nested-dialog" aria-label="Nested dialog" closedby="any" testId="nested-dialog"
+          width="min(100%, 22rem)" box-sizing="border-box" padding="astryx.space.s4" border-radius="astryx.radius.container" background-color="astryx.surface.surface"
+          color="astryx.text.primary" box-shadow="astryx.shadow.high" border-width=0
+          text "A dialog opened from a dialog." font="astryx.type.body" font-family="astryx.family.body"
+          button commandfor="nested-dialog" command="close" testId="nested-close"
+            text "Close nested" font="astryx.type.body" font-family="astryx.family.body"
+        if not openerGone
+          button press=openGoneDialog testId="open-gone"
+            text "Open (opener removed)" font="astryx.type.body" font-family="astryx.family.body"
+        dialog id="gone-dialog" aria-label="Opener removed" closedby="any" close=goneClosed testId="gone-dialog" padding="astryx.space.s4"
+          text "The button that opened this dialog is gone." font="astryx.type.body" font-family="astryx.family.body"
+          button commandfor="gone-dialog" command="close" testId="gone-close"
+            text "Close" font="astryx.type.body" font-family="astryx.family.body"
+      // DropdownMenu: Core/DropdownMenu Default
+      column testId="stage-menu" padding=16 align-items="flex-start"
+        button popovertarget="actions-menu" aria-haspopup="menu" testId="menu-trigger" aria-label="Actions"
+          height="astryx.size.element-md" padding-left="astryx.space.s3" padding-right="astryx.space.s3" border-radius="astryx.radius.element"
+          background-color="astryx.neutral" color="astryx.text.primary" border-width=0
+          text "Actions" font="astryx.type.label" font-family="astryx.family.body"
+        column id="actions-menu" popover="auto" role="menu" aria-label="Actions" testId="actions-menu" position-area="bottom span-right"
+          padding="astryx.space.s1" border-radius="astryx.radius.container" background-color="astryx.surface.popover" box-shadow="astryx.shadow.med" border-width=0 gap=2
+          button press=pick("edit") popovertarget="actions-menu" popovertargetaction="hide" role="menuitem" testId="menu-edit" height=32 padding-left=8 padding-right=8 border-radius=8 border-width=0 background-color="transparent" justify-content="flex-start" text-align="left"
+            text "Edit" font="astryx.type.body" font-family="astryx.family.body"
+          button press=pick("duplicate") popovertarget="actions-menu" popovertargetaction="hide" role="menuitem" testId="menu-duplicate" height=32 padding-left=8 padding-right=8 border-radius=8 border-width=0 background-color="transparent" justify-content="flex-start" text-align="left"
+            text "Duplicate" font="astryx.type.body" font-family="astryx.family.body"
+          button press=pick("delete") popovertarget="actions-menu" popovertargetaction="hide" role="menuitem" destructive=true testId="menu-delete" height=32 padding-left=8 padding-right=8 border-radius=8 border-width=0 background-color="transparent" justify-content="flex-start" text-align="left"
+            text "Delete" font="astryx.type.body" font-family="astryx.family.body"
+      // Popover: Core/Popover Default
+      column testId="stage-popover" padding=16 align-items="flex-start"
+        button popovertarget="info-popover" aria-haspopup="dialog" aria-controls=(popOpen ? "info-popover" : "") testId="popover-trigger"
+          height="astryx.size.element-md" padding-left="astryx.space.s3" padding-right="astryx.space.s3" border-radius="astryx.radius.element"
+          background-color="astryx.neutral" color="astryx.text.primary" border-width=0
+          text "Open popover" font="astryx.type.label" font-family="astryx.family.body"
+        column id="info-popover" popover="auto" role="dialog" aria-label="Details" toggle=popToggled testId="info-popover" position-area="bottom span-right"
+          padding="astryx.space.s4" gap="astryx.space.s2" border-radius="astryx.radius.container" background-color="astryx.surface.popover" box-shadow="astryx.shadow.med" border-width=0 width=280 box-sizing="border-box"
+          text "Settings" role="heading" aria-level=3 font="astryx.type.heading-5" font-family="astryx.family.body"
+          hr margin=0 border-color="astryx.border"
+          row gap="astryx.space.s3" align-items="center" padding-top="astryx.space.s2" padding-bottom="astryx.space.s2"
+            input type="checkbox" role="switch" aria-label="Notifications" testId="switch-0"
+            column
+              text "Notifications" font="astryx.type.label" font-family="astryx.family.body"
+              text "Receive push notifications" font="astryx.type.supporting" color="astryx.text.secondary" font-family="astryx.family.body"
+          row gap="astryx.space.s3" align-items="center" padding-top="astryx.space.s2" padding-bottom="astryx.space.s2"
+            input type="checkbox" role="switch" aria-label="Dark mode" testId="switch-1"
+            column
+              text "Dark mode" font="astryx.type.label" font-family="astryx.family.body"
+              text "Use dark color theme" font="astryx.type.supporting" color="astryx.text.secondary" font-family="astryx.family.body"
+          row gap="astryx.space.s3" align-items="center" padding-top="astryx.space.s2" padding-bottom="astryx.space.s2"
+            input type="checkbox" role="switch" aria-label="Sounds" testId="switch-2"
+            column
+              text "Sounds" font="astryx.type.label" font-family="astryx.family.body"
+              text "Play sounds for actions" font="astryx.type.supporting" color="astryx.text.secondary" font-family="astryx.family.body"
+      // Tooltip: Core/Tooltip Default
+      column testId="stage-tooltip" padding=16 align-items="flex-start"
+        button id="tip-trigger" hover=tipHover focus=tipShow blur=tipHide key=tipKey aria-describedby="tip" aria-label="Settings" testId="tip-trigger"
+          width="astryx.size.element-md" height="astryx.size.element-md" border-radius="astryx.radius.element" background-color="astryx.neutral" border-width=0
+          image "symbol:gear"
+        column id="tip" popover="manual" role="tooltip" testId="tip" position-area="top"
+          padding-left="astryx.space.s2" padding-right="astryx.space.s2" padding-top="astryx.space.s1" padding-bottom="astryx.space.s1"
+          border-radius="astryx.radius.container" background-color="astryx.surface.inverted" color="astryx.on-dark" border-width=0
+          text "This is a helpful tooltip" font="astryx.type.body" font-family="astryx.family.body"
+      // Toast: Core/Toast Default
+      column testId="stage-toast" padding=16 align-items="flex-start"
+        button press=showToast testId="toast-trigger"
+          text "Save" font="astryx.type.body" font-family="astryx.family.body"
+      // Edge anchors: placement flips at the viewport edges.
+      row testId="edge-row" justify-content="space-between" padding=8
+        button popovertarget="left-pop" testId="left-edge-trigger"
+          text "L" font="astryx.type.body" font-family="astryx.family.body"
+        column id="left-pop" popover="auto" testId="left-pop" position-area="bottom span-left" width=200 padding=8 background-color="astryx.surface.popover" box-shadow="astryx.shadow.med"
+          text "left-edge popover" font="astryx.type.body" font-family="astryx.family.body"
+        button popovertarget="right-pop" testId="right-edge-trigger"
+          text "R" font="astryx.type.body" font-family="astryx.family.body"
+        column id="right-pop" popover="auto" testId="right-pop" position-area="bottom span-right" width=200 padding=8 background-color="astryx.surface.popover" box-shadow="astryx.shadow.med"
+          text "right-edge popover" font="astryx.type.body" font-family="astryx.family.body"
+      column height=600
+      row testId="bottom-row" padding=8
+        button popovertarget="bottom-pop" testId="bottom-edge-trigger"
+          text "Bottom" font="astryx.type.body" font-family="astryx.family.body"
+        column id="bottom-pop" popover="auto" testId="bottom-pop" position-area="bottom span-right" width=200 height=180 padding=8 background-color="astryx.surface.popover" box-shadow="astryx.shadow.med"
+          text "bottom-edge popover" font="astryx.type.body" font-family="astryx.family.body"
+      if toast != ""
+        row testId="toast" hover=toastHovered role="status" aria-live="polite" position="fixed" bottom=16 left=16 gap="astryx.space.s3" align-items="center"
+          padding="astryx.space.s3" border-radius="astryx.radius.container" background-color="astryx.surface.inverted" color="astryx.on-dark" box-shadow="astryx.shadow.high"
+          text toast font="astryx.type.body" font-family="astryx.family.body"
+          button press=hideToast aria-label="Dismiss" testId="toast-dismiss" background-color="transparent" border-width=0 color="astryx.on-dark"
+            image "symbol:close"

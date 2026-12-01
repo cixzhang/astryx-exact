@@ -1,0 +1,20 @@
+component App
+  provide
+    size = "md"
+  view
+    column
+      Group()
+        Item()
+component Group
+  provide
+    size = "sm"
+  slot
+  view
+    row
+      children
+component Item
+  inject
+    size: string
+  view
+    button testId="sz"
+      text size

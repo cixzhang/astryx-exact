@@ -1,0 +1,83 @@
+{
+ "family": "reorder",
+ "surface": "web",
+ "rows": [
+  {
+   "id": "RO-01",
+   "rule": "design:ordered-collection-reordering DR1 · DR4",
+   "title": "Dragging a row by its handle moves it, and the drop commits once",
+   "pass": false,
+   "detail": "order \"Inbox,Sent,Drafts,Archive,Spam,Trash\", drops 0"
+  },
+  {
+   "id": "RO-02",
+   "rule": "design:ordered-collection-reordering DR1",
+   "title": "Dragging the row body (not the handle) does not reorder",
+   "pass": true,
+   "detail": "order \"Inbox,Sent,Drafts,Archive,Spam,Trash\""
+  },
+  {
+   "id": "RO-03",
+   "rule": "design:ordered-collection-reordering DR3",
+   "title": "During the drag, placement is previewed before the collection changes",
+   "pass": false,
+   "detail": "order unchanged mid-drag true; neighbour moved 0 px"
+  },
+  {
+   "id": "RO-04",
+   "rule": "design:ordered-collection-reordering DR7",
+   "title": "Keyboard: with the handle focused, ArrowDown moves the row down",
+   "pass": true,
+   "detail": "order \"Sent,Inbox,Drafts,Archive,Spam,Trash\""
+  },
+  {
+   "id": "RO-05",
+   "rule": "design:ordered-collection-reordering DR7 · spec:AST-086 FR6",
+   "title": "A keyboard move is announced once",
+   "pass": true,
+   "detail": "live region: \"Inbox moved down\""
+  },
+  {
+   "id": "RO-06",
+   "rule": "design:ordered-collection-reordering DR7",
+   "title": "Focus stays on the moved row's handle after a keyboard move",
+   "pass": true,
+   "detail": "focus grip-Inbox"
+  },
+  {
+   "id": "RO-01d",
+   "rule": "design:ordered-collection-reordering DR1 · DR4",
+   "title": "Through Exact's driver: a mouse drag on the handle moves the row (commit once)",
+   "pass": true,
+   "detail": "items [\"Sent\",\"Drafts\",\"Inbox\",\"Archive\",\"Spam\",\"Trash\"], drops 1"
+  },
+  {
+   "id": "RO-07d",
+   "rule": "design:ordered-collection-reordering DR1 (touch)",
+   "title": "Through Exact's driver: a finger drag on the handle moves the row",
+   "pass": true,
+   "detail": "items [\"Sent\",\"Drafts\",\"Inbox\",\"Archive\",\"Spam\",\"Trash\"]"
+  },
+  {
+   "id": "RO-07",
+   "rule": "design:ordered-collection-reordering DR1 (touch)",
+   "title": "A touch drag on the handle reorders",
+   "pass": false,
+   "detail": "order \"Inbox,Sent,Drafts,Archive,Spam,Trash\""
+  },
+  {
+   "id": "RO-08",
+   "rule": "design:ordered-collection-reordering DR6",
+   "title": "A horizontal list can be reordered along its own axis",
+   "pass": false,
+   "detail": "compile refusal lower-collection-reorder: \"reordering is vertical\""
+  },
+  {
+   "id": "RO-09",
+   "rule": "design:ordered-collection-reordering DR8 · design:reduced-motion DR1",
+   "title": "Under reduced motion the final order appears directly, with no travel",
+   "pass": true,
+   "detail": "running animations right after the move: 0"
+  }
+ ]
+}

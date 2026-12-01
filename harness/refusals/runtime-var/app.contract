@@ -1,0 +1,5 @@
+component App
+  state c = "red"
+  view
+    column --brand=c background-color="var(--brand)"
+      text "x"

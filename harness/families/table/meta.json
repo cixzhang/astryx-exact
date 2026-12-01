@@ -1,0 +1,13 @@
+{
+  "family": "table",
+  "title": "Table (sort, sticky header, column resize, windowed rows)",
+  "astryx_components": ["Table", "TableHeaderCell", "TableRow", "TableCell"],
+  "workarounds": {
+    "TA-05": "Keyboard resize is an authored key handler on the separator.",
+    "TA-07": "The windowed table is a virtualized list given table roles, not a table element."
+  },
+  "notes": {
+    "TA-06": "aria-rowcount and aria-rowindex are refused at compile time, so a windowed table cannot tell a screen reader its size. Unchanged since Nov 9."
+  },
+  "compile_refusals": ["table border-collapse (separated model only)", "aria-rowcount / aria-rowindex"]
+}

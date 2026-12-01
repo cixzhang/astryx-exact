@@ -1,0 +1,20 @@
+{
+  "$schema": ".exact/checkout/scripts/app.schema.json",
+  "name": "context-through-slot",
+  "short_name": "context-through-slot",
+  "id": "com.example.ax-context-through-slot",
+  "start_url": "/",
+  "display": "standalone",
+  "app": {
+    "id": "com.example.ax-context-through-slot",
+    "name": "context-through-slot"
+  },
+  "host": {
+    "web": {}
+  },
+  "deploy": {
+    "store": {
+      "web": "0"
+    }
+  }
+}

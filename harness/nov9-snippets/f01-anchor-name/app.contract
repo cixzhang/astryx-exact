@@ -1,0 +1,10 @@
+// Astryx Popover anchored to an arbitrary element (not its invoker), as CSS
+// anchor positioning does with anchor-name / position-anchor.
+component App
+  view
+    column padding=16 gap=12
+      text "Anchor" anchor-name="--target" testId="target"
+      button popovertarget="tip"
+        text "Show"
+      column id="tip" popover="auto" position-anchor="--target" position-area="bottom"
+        text "Anchored to the text, not the button"
