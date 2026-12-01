@@ -8,59 +8,95 @@ on:
         description: expo/exact commit
         default: a1dd8ef562d4733accd522a4c43d5990093620a7
 permissions:
-  contents: write
+  contents: read
+env:
+  EXACT_FEEDBACK: "0"
 jobs:
-  surface:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - host: linux
-            os: ubuntu-24.04
-          - host: macos
-            os: macos-latest
-          - host: ios
-            os: macos-latest
-    runs-on: ${{ matrix.os }}
+  linux:
+    runs-on: ubuntu-24.04
     timeout-minutes: 300
-    env:
-      EXACT_FEEDBACK: "0"
     steps:
       - uses: actions/checkout@v4
-        with:
-          path: report
+        with: { path: report }
       - name: Exact at the pinned commit
-        run: |
-          git clone https://github.com/expo/exact.git exact
-          git -C exact checkout ${{ inputs.exact_ref }}
+        run: git clone https://github.com/expo/exact.git exact && git -C exact checkout ${{ inputs.exact_ref }}
       - name: Bun 1.4.2
         run: |
           curl -fsSL https://bun.sh/install | BUN_INSTALL=$HOME/.bun bash -s bun-v1.4.2
           echo "$HOME/.bun/bin" >> $GITHUB_PATH
       - name: Linux packages
-        if: matrix.host == 'linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y pkg-config clang libfontconfig1-dev libfreetype-dev libxkbcommon-dev libwayland-dev libudev-dev libinput-dev libdrm-dev libgbm-dev libegl-dev fonts-dejavu-core
-      - name: Newest Xcode
-        if: matrix.host != 'linux'
-        run: |
-          ls /Applications | grep -i xcode || true
-          X=$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -1); [ -n "$X" ] && sudo xcode-select -s "$X"
-          xcodebuild -version; xcrun --sdk iphonesimulator --show-sdk-version || true
       - name: Exact setup
         working-directory: exact
         run: |
           bun install --frozen-lockfile
-          bun scripts/exact.mjs setup --platform ${{ matrix.host }} || bun scripts/exact.mjs setup || true
-          bun scripts/exact.mjs setup --check --platform ${{ matrix.host }} || true
+          bun scripts/exact.mjs setup --platform linux || true
+          bun scripts/exact.mjs setup --check --platform linux || true
       - name: Build and drive each family
         run: |
           export EXACT=$GITHUB_WORKSPACE/exact
-          bash report/harness/native.sh ${{ matrix.host }} $GITHUB_WORKSPACE/out/${{ matrix.host }} || true
-          cat $GITHUB_WORKSPACE/out/${{ matrix.host }}/summary.tsv || true
+          bash report/harness/native.sh linux $GITHUB_WORKSPACE/out/linux || true
+          cat $GITHUB_WORKSPACE/out/linux/summary.tsv || true
       - uses: actions/upload-artifact@v4
         if: always()
+        with: { name: surface-linux, path: out/linux }
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: report }
+      - name: Exact at the pinned commit
+        run: git clone https://github.com/expo/exact.git exact && git -C exact checkout ${{ inputs.exact_ref }}
+      - name: Bun 1.4.2
+        run: |
+          curl -fsSL https://bun.sh/install | BUN_INSTALL=$HOME/.bun bash -s bun-v1.4.2
+          echo "$HOME/.bun/bin" >> $GITHUB_PATH
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - name: KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Exact setup
+        working-directory: exact
+        run: |
+          bun install --frozen-lockfile
+          bun scripts/exact.mjs setup --platform android || true
+          bun scripts/exact.mjs setup --check --platform android || true
+      - name: Build and drive each family on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
         with:
-          name: surface-${{ matrix.host }}
-          path: out/${{ matrix.host }}
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: false
+          script: |
+            export EXACT=$GITHUB_WORKSPACE/exact ANDROID_SERIAL=emulator-5554; bash report/harness/native.sh android $GITHUB_WORKSPACE/out/android || true; cat $GITHUB_WORKSPACE/out/android/summary.tsv || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: surface-android, path: out/android }
+  apple-toolchain:
+    # Exact's Apple hosts need Swift 6.4 and the iOS 27.1 / macOS 26 SDKs. This job records
+    # whether the hosted runner's newest Xcode provides them.
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - name: Exact at the pinned commit
+        run: git clone --depth 1 https://github.com/expo/exact.git exact && git -C exact fetch --depth 1 origin ${{ inputs.exact_ref }} && git -C exact checkout ${{ inputs.exact_ref }}
+      - name: Bun 1.4.2
+        run: |
+          curl -fsSL https://bun.sh/install | BUN_INSTALL=$HOME/.bun bash -s bun-v1.4.2
+          echo "$HOME/.bun/bin" >> $GITHUB_PATH
+      - name: Newest Xcode and Exact's check
+        working-directory: exact
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -1); [ -n "$X" ] && sudo xcode-select -s "$X"
+          xcodebuild -version; swift --version | head -1; xcrun --sdk iphonesimulator --show-sdk-version
+          bun install --frozen-lockfile
+          bun scripts/exact.mjs setup --check --platform ios | tee ../apple-check.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: apple-toolchain, path: apple-check.txt }
