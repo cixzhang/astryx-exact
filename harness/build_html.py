@@ -77,6 +77,12 @@ for f in F:
         os.makedirs(dst, exist_ok=True)
         for n in os.listdir(src):
             if n.endswith(".png"): shutil.copy(f"{src}/{n}", f"{dst}/{n}")
+CLIPS = {"motion": [("motion-open.apng", "Panel entrance, 450 ms"), ("motion-close.apng", "Panel exit, 450 ms")],
+         "overlays": [("dialog-open.apng", "Dialog entrance, 400 ms")], "bottomsheet": [("sheet-open.apng", "Sheet presentation at phone width, 600 ms")]}
+if os.path.isdir(f"{R}/clips"):
+    os.makedirs(f"{OUT}/img/clips", exist_ok=True)
+    for n in os.listdir(f"{R}/clips"):
+        if n.endswith(".apng"): shutil.copy(f"{R}/clips/{n}", f"{OUT}/img/clips/{n}")
 for host in ("linux", "macos", "ios"):
     src = f"{R}/surfaces/{host}"
     if os.path.isdir(src):
@@ -147,6 +153,12 @@ body = f"""<h1>Coverage</h1><p class="lead">Each family's label, its theme matri
 open(f"{OUT}/coverage.html", "w").write(page("Coverage", body))
 
 # ---------------------------------------------------------------- family pages
+def clips_html(fid):
+    cs = [c for c in CLIPS.get(fid, []) if os.path.exists(f"{OUT}/img/clips/{c[0]}")]
+    if not cs: return ""
+    figs = "".join(f"<figure><img loading='lazy' src='../img/clips/{n}' alt='{e(cap)}, recorded by Exact\'s driver' style='max-width:320px'><figcaption>{e(cap)} (animated PNG, Exact's own driver on its virtual clock)</figcaption></figure>" for n, cap in cs)
+    return f"<h2>Clips</h2><div class='grid'>{figs}</div>"
+
 os.makedirs(f"{OUT}/families", exist_ok=True)
 for f in F:
     meta = json.load(open(f"{R}/../harness/families/{f['id']}/meta.json")) if os.path.exists(f"{R}/../harness/families/{f['id']}/meta.json") else {}
@@ -171,9 +183,11 @@ for f in F:
 <p class="lead">{e(meta.get('title', ''))}</p>
 <div class="card"><strong>Result:</strong> {pill(f['label'])} today (Nov 9: {pill(f['nov9'])}). {f['passed']} of {f['counted']} counted spec checks pass{f', {f["workarounds"]} of them only with a workaround' if f['workarounds'] else ''}{f'; {f["excluded"]} not counted (unconfirmed or informational)' if f['excluded'] else ''}. Median pixel difference vs Astryx: {pct(f['median'])}. Audit score of the Exact version: <strong>{f['audit']['score']} ({f['audit']['grade']})</strong>{f', {f["audit"]["blocks"]} blocking' if f['audit']['blocks'] else ''}; Astryx today: {astryx_scores(f)}.
 {('<br><strong>Refused at compile time:</strong> ' + e(ref)) if ref else ''}</div>
+{('<p><strong>From the clips:</strong> ' + e(meta.get('notes', {}).get('clip', '')) + '</p>') if meta.get('notes', {}).get('clip') else ''}
 <h2>Spec checks (web host, Chromium)</h2><p class="muted">Each row is one rule from Astryx's current (<code>authority: current</code>) records under <code>docs/</code>, run as a test. Source: <a href="{REPO}/tree/main/harness/families/{f['id']}">harness/families/{f['id']}</a>.</p>
 <div class="tw"><table><tr><th>ID</th><th>Astryx rule</th><th>Check</th><th>Result</th><th>Evidence</th></tr>{crow}</table></div>
 <h2>Visuals: Exact beside Astryx, per theme</h2>{gal or '<p class="muted">No single Storybook story to compare for this family.</p>'}
+{clips_html(f['id'])}
 <h2>Audit sections</h2><div class="tw"><table><tr><th>Section</th><th>Score (0–5)</th><th>Blocking</th><th>Should-fix</th></tr>{secs}</table></div>
 <p class="muted">How sections are scored: <a href="../audit.html">Audit scores</a>.</p>"""
     open(f"{OUT}/families/{f['id']}.html", "w").write(page(f["title"], body, 1))

@@ -1,16 +1,20 @@
 {
-  "family": "motion",
-  "title": "Motion (entrance, exit, interruption, layout transitions, reduced motion)",
-  "astryx_components": ["Dialog/Popover exits (AST-090)", "reduced motion (design:reduced-motion)"],
-  "workarounds": {
-    "MO-03": "Reduced motion is read from exactViewport() at the root and written into each animation by the author (\"none\" when reduced).",
-    "MO-04": "Same authored reduced-motion gate."
-  },
-  "informational": {
-    "MO-07": "Astryx's motion design record is a draft, so this check has no current rule behind it; shown for information, not counted."
-  },
-  "notes": {
-    "MO-05": "An exit copy and the reopened panel are both on screen for a moment: Exact keeps a separate leaving copy rather than reversing the exit.",
-    "MO-08": "Per-theme durations and easings are refused (forma-motion-axis): y2k's and gothic's faster or slower motion cannot reach components."
-  }
+ "family": "motion",
+ "title": "Motion (entrance, exit, interruption, layout transitions, reduced motion)",
+ "astryx_components": [
+  "Dialog/Popover exits (AST-090)",
+  "reduced motion (design:reduced-motion)"
+ ],
+ "workarounds": {
+  "MO-03": "Reduced motion is read from exactViewport() at the root and written into each animation by the author (\"none\" when reduced).",
+  "MO-04": "Same authored reduced-motion gate."
+ },
+ "informational": {
+  "MO-07": "Astryx's motion design record is a draft, so this check has no current rule behind it; shown for information, not counted."
+ },
+ "notes": {
+  "MO-05": "An exit copy and the reopened panel are both on screen for a moment: Exact keeps a separate leaving copy rather than reversing the exit.",
+  "MO-08": "Per-theme durations and easings are refused (forma-motion-axis): y2k's and gothic's faster or slower motion cannot reach components.",
+  "clip": "The exit clip shows the leaving panel drawn over the rows below it: the rows move up at once while the exit copy plays, so the two overlap for the exit's length."
+ }
 }
