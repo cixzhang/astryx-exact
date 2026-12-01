@@ -83,7 +83,7 @@ if os.path.isdir(f"{R}/clips"):
     os.makedirs(f"{OUT}/img/clips", exist_ok=True)
     for n in os.listdir(f"{R}/clips"):
         if n.endswith(".apng"): shutil.copy(f"{R}/clips/{n}", f"{OUT}/img/clips/{n}")
-for host in ("linux", "macos", "ios"):
+for host in ("linux", "android", "macos", "ios"):
     src = f"{R}/surfaces/{host}"
     if os.path.isdir(src):
         os.makedirs(f"{OUT}/img/surfaces/{host}", exist_ok=True)
@@ -122,7 +122,7 @@ body = f"""
 <li><strong>Rich text.</strong> Markdown editing round-trips byte for byte (a real strength), but custom nodes, embeds and editable tables have no route.</li>
 </ol>
 <h2>Surfaces</h2>
-<p>All results above are from Exact's web host in Chromium. Native hosts (Linux headless, macOS, iOS Simulator) are built and driven by this repository's GitHub Actions workflow; see <a href="coverage.html#surfaces">Coverage → surfaces</a> for what ran.</p>
+<p>All counted results are from Exact's web host in Chromium. Linux (headless) and Android (emulator) are built and driven by this repository's GitHub Actions workflow. <strong>macOS and iOS did not run:</strong> Exact needs Swift 6.4 and the iOS 27.1 SDK, newer than any hosted Mac offers today (Xcode 26.6). See <a href="coverage.html#surfaces">Coverage → surfaces</a>.</p>
 <p class="muted">Sources: <a href="https://github.com/expo/exact/tree/{EXACT_SHA}">expo/exact a1dd8ef</a> (MIT), <a href="https://github.com/meta/astryx/tree/{ASTRYX_SHA}">meta/astryx d40cac5</a> (MIT), the Astryx <a href="https://github.com/meta/astryx/wiki/Component-Audit-Rubric">Component Audit Rubric</a>. Everything here is reproducible from those public sources; see <a href="method.html">Method</a>.</p>
 """
 open(f"{OUT}/index.html", "w").write(page("Report", body))
@@ -136,10 +136,11 @@ def theme_cell(f, t):
 trow = "".join(f"<tr><td><a href='families/{f['id']}.html'>{e(f['title'])}</a></td>" + "".join(theme_cell(f, t) for t in THEMES) + "</tr>" for f in F)
 def surf_cell(f, host):
     s = SURF.get(f["id"], {}).get(host)
-    if not s: return '<td class="na">not run yet</td>'
+    if not s: return f'<td class="na"><a href="{REPO}/actions/runs/46721317293">running in Actions</a></td>'
     if s["build"] != 0: return '<td class="bad">build failed</td>'
     return f'<td class="{"ok" if s["drive"] == 0 and s["shot"] else "warn"}">{"built, driven" if s["drive"] == 0 else "built; drive failed"}{" · <a href=img/surfaces/" + host + "/" + f["id"] + ".png>shot</a>" if s["shot"] else ""}</td>'
-srow = "".join(f"<tr><td>{e(f['title'])}</td><td class='ok'>run</td>{surf_cell(f, 'linux')}{surf_cell(f, 'macos')}{surf_cell(f, 'ios')}<td class='na'>not run</td><td class='na'>not run</td></tr>" for f in F)
+APPLE = "<td class='na'>not run: toolchain</td>"
+srow = "".join(f"<tr><td>{e(f['title'])}</td><td class='ok'>run</td>{surf_cell(f, 'linux')}{surf_cell(f, 'android')}{APPLE}{APPLE}<td class='na'>not run</td></tr>" for f in F)
 body = f"""<h1>Coverage</h1><p class="lead">Each family's label, its theme matrix and the surfaces it ran on.</p>
 <h2>Labels</h2><ul><li>{pill('supported')} every counted spec check passes without a workaround, and the median pixel difference against Astryx's own Storybook render is at most 10%.</li>
 <li>{pill('workaround')} a Contract route exists, but at least one rule fails or needs author-written code that Astryx gives for free, or the visuals differ.</li>
@@ -147,8 +148,9 @@ body = f"""<h1>Coverage</h1><p class="lead">Each family's label, its theme matri
 <h2 id="themes">Family × theme</h2><p>Median share of pixels that differ from Astryx's render of the same story and state (light and dark, same size, scale 1), per published theme, <code>@astryxdesign/theme-*</code> 0.7.17 on the Exact side. Theme token values themselves match exactly in all 14 theme × scheme pairs (<a href="families/theming.html">Theming</a>, TH-02); the differences come from layout, fonts and parts a theme styles beyond tokens.</p>
 <div class="tw"><table><tr><th>Family</th>{''.join(f'<th>{t}</th>' for t in THEMES)}</tr>{trow}</table></div>
 <p class="muted">Green ≤ 10%, amber ≤ 35%, red above. A dash means the family has no single Storybook story to compare (motion, RTL, templates).</p>
-<h2 id="surfaces">Family × surface</h2><p>The web host ran every check. Native hosts are built and driven by the <a href="{REPO}/actions">native surfaces workflow</a> (Exact pinned to <code>a1dd8ef</code>); it captures a screenshot and the accessibility tree per family. Android and Windows were not run.</p>
-<div class="tw"><table><tr><th>Family</th><th>Web (Chromium)</th><th>Linux (headless)</th><th>macOS</th><th>iOS Simulator</th><th>Android</th><th>Windows</th></tr>{srow}</table></div>
+<h2 id="surfaces">Family × surface</h2><p>The web host ran every counted check. Native hosts are built and driven by the <a href="{REPO}/actions">native surfaces workflow</a> (Exact pinned to <code>a1dd8ef</code>); it captures a screenshot and the accessibility tree per family after one interaction. Windows was not run.</p>
+<div class="tw"><table><tr><th>Family</th><th>Web (Chromium)</th><th>Linux (headless)</th><th>Android (emulator)</th><th>macOS</th><th>iOS Simulator</th><th>Windows</th></tr>{srow}</table></div>
+<p class="muted"><strong>Why macOS and iOS did not run:</strong> Exact's Apple hosts need Swift 6.4 and the iOS 27.1 / macOS 26 SDKs. The newest Xcode on GitHub's hosted Macs is 26.6 (Swift 6.3.3, iOS 26.5 SDK), and Exact's own <code>setup --check</code> refuses it (the workflow's <code>apple-toolchain</code> job records this). They will run once a hosted Mac image ships the needed Xcode; the workflow already builds and drives them when the toolchain is present.</p>
 """
 open(f"{OUT}/coverage.html", "w").write(page("Coverage", body))
 

@@ -189,7 +189,7 @@ for fam, title, nov9 in FAMILIES:
                          astryx=astryx))
 
 surfaces = {}
-for host in ("linux", "macos", "ios"):
+for host in ("linux", "android", "macos", "ios"):
     p = f"{R}/surfaces/{host}/summary.tsv"
     if os.path.exists(p):
         for line in open(p):
